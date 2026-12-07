@@ -17,6 +17,7 @@ $ yarn add @comunica/actor-context-preprocess-prototype
 ## Configure
 
 After installing, this package can be added to your engine's configuration as follows:
+
 ```text
 {
   "@context": [
@@ -35,4 +36,4 @@ After installing, this package can be added to your engine's configuration as fo
 
 ### Config Parameters
 
-* `filters`: Whether to add filter list to the context. Defaults to `true`.
+- `filters`: Whether to add filter list to the context. Defaults to `true`.

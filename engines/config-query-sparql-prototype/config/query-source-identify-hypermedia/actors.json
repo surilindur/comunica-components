@@ -14,14 +14,20 @@
       "@type": "ActorQuerySourceIdentifyHypermediaQpf",
       "mediatorDereferenceRdf": { "@id": "urn:comunica:default:dereference-rdf/mediators#main" },
       "mediatorMetadata": { "@id": "urn:comunica:default:rdf-metadata/mediators#main" },
-      "mediatorMetadataExtract": { "@id": "urn:comunica:default:rdf-metadata-extract/mediators#main" },
-      "mediatorMergeBindingsContext": { "@id": "urn:comunica:default:merge-bindings-context/mediators#main" }
+      "mediatorMetadataExtract": {
+        "@id": "urn:comunica:default:rdf-metadata-extract/mediators#main"
+      },
+      "mediatorMergeBindingsContext": {
+        "@id": "urn:comunica:default:merge-bindings-context/mediators#main"
+      }
     },
     {
       "@id": "urn:comunica:default:query-source-identify-hypermedia/actors#sparql",
       "@type": "ActorQuerySourceIdentifyHypermediaSparql",
       "mediatorHttp": { "@id": "urn:comunica:default:http/mediators#main" },
-      "mediatorMergeBindingsContext": { "@id": "urn:comunica:default:merge-bindings-context/mediators#main" },
+      "mediatorMergeBindingsContext": {
+        "@id": "urn:comunica:default:merge-bindings-context/mediators#main"
+      },
       "mediatorQuerySerialize": { "@id": "urn:comunica:default:query-serialize/mediators#main" },
       "cardinalityEstimateConstruction": true,
       "cardinalityCountQueries": false
@@ -29,7 +35,9 @@
     {
       "@id": "urn:comunica:default:query-source-identify-hypermedia/actors#none",
       "@type": "ActorQuerySourceIdentifyHypermediaNone",
-      "mediatorMergeBindingsContext": { "@id": "urn:comunica:default:merge-bindings-context/mediators#main" }
+      "mediatorMergeBindingsContext": {
+        "@id": "urn:comunica:default:merge-bindings-context/mediators#main"
+      }
     }
   ]
 }

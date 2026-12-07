@@ -1,31 +1,31 @@
-import type { HashFunction } from '@comunica/bus-hash-bindings';
-import { BindingsFactory } from '@comunica/utils-bindings-factory';
-import type * as RDF from '@rdfjs/types';
-import { ArrayIterator } from 'asynciterator';
-import { DataFactory } from 'rdf-data-factory';
-import { BindingsStreamRestart } from '../lib/BindingsStreamRestart';
-import '@comunica/utils-jest';
+import type { HashFunction } from "@comunica/bus-hash-bindings";
+import { BindingsFactory } from "@comunica/utils-bindings-factory";
+import type * as RDF from "@rdfjs/types";
+import { ArrayIterator } from "asynciterator";
+import { DataFactory } from "rdf-data-factory";
+import { BindingsStreamRestart } from "../lib/BindingsStreamRestart";
+import "@comunica/utils-jest";
 
-describe('BindingsStreamRestart', () => {
+describe("BindingsStreamRestart", () => {
   const DF = new DataFactory();
   const BF = new BindingsFactory(DF);
   const hashFunction: HashFunction = (bindings, variables): number => {
-    const keysArray = [ ...variables ];
+    const keysArray = [...variables];
     const parts = keysArray
       .sort((a, b) => a.value.localeCompare(b.value))
-      .map(v => `${v.value}:${bindings.get(v)?.value}`);
+      .map((v) => `${v.value}:${bindings.get(v)?.value}`);
     let hash = 0;
     for (const part of parts) {
       for (let i = 0; i < part.length; i++) {
         const codePoint = part.codePointAt(i) ?? 0;
-        hash = ((hash << 5) - hash) + codePoint;
+        hash = (hash << 5) - hash + codePoint;
         hash &= hash;
       }
     }
     return hash;
   };
 
-  describe('constructor', () => {
+  describe("constructor", () => {
     let stream: BindingsStreamRestart;
 
     afterEach(() => {
@@ -34,18 +34,18 @@ describe('BindingsStreamRestart', () => {
       }
     });
 
-    it('should create an instance with initial source', () => {
-      const initialSource = new ArrayIterator<RDF.Bindings>([
-        BF.bindings([[ DF.variable('x'), DF.literal('1') ]]),
-      ], { autoStart: false });
-      const createSource = async() => new ArrayIterator<RDF.Bindings>([
-        BF.bindings([[ DF.variable('x'), DF.literal('2') ]]),
-      ]);
+    it("should create an instance with initial source", () => {
+      const initialSource = new ArrayIterator<RDF.Bindings>(
+        [BF.bindings([[DF.variable("x"), DF.literal("1")]])],
+        { autoStart: false },
+      );
+      const createSource = async () =>
+        new ArrayIterator<RDF.Bindings>([BF.bindings([[DF.variable("x"), DF.literal("2")]])]);
 
       stream = new BindingsStreamRestart(
         initialSource,
         { autoStart: false },
-        [ initialSource ],
+        [initialSource],
         createSource,
         hashFunction,
       );
@@ -54,27 +54,27 @@ describe('BindingsStreamRestart', () => {
       expect(stream.totalBindingsProduced).toBe(0);
     });
 
-    it('should track original inputs', () => {
+    it("should track original inputs", () => {
       const source1 = new ArrayIterator<RDF.Bindings>([
-        BF.bindings([[ DF.variable('x'), DF.literal('1') ]]),
+        BF.bindings([[DF.variable("x"), DF.literal("1")]]),
       ]);
       const source2 = new ArrayIterator<RDF.Bindings>([
-        BF.bindings([[ DF.variable('x'), DF.literal('2') ]]),
+        BF.bindings([[DF.variable("x"), DF.literal("2")]]),
       ]);
 
       stream = new BindingsStreamRestart(
         source1,
         { autoStart: false },
-        [ source1, source2 ],
-        async() => new ArrayIterator<RDF.Bindings>([]),
+        [source1, source2],
+        async () => new ArrayIterator<RDF.Bindings>([]),
         hashFunction,
       );
 
-      expect(stream).toHaveProperty('originalInputs', [ source1, source2 ]);
+      expect(stream).toHaveProperty("originalInputs", [source1, source2]);
     });
   });
 
-  describe('totalBindingsProduced', () => {
+  describe("totalBindingsProduced", () => {
     let stream: BindingsStreamRestart;
 
     afterEach(() => {
@@ -83,34 +83,34 @@ describe('BindingsStreamRestart', () => {
       }
     });
 
-    it('should return 0 initially', () => {
+    it("should return 0 initially", () => {
       const initialSource = new ArrayIterator<RDF.Bindings>([
-        BF.bindings([[ DF.variable('x'), DF.literal('1') ]]),
+        BF.bindings([[DF.variable("x"), DF.literal("1")]]),
       ]);
 
       stream = new BindingsStreamRestart(
         initialSource,
         { autoStart: false },
-        [ initialSource ],
-        async() => new ArrayIterator<RDF.Bindings>([]),
+        [initialSource],
+        async () => new ArrayIterator<RDF.Bindings>([]),
         hashFunction,
       );
 
       expect(stream.totalBindingsProduced).toBe(0);
     });
 
-    it('should increment as bindings are pushed', async() => {
+    it("should increment as bindings are pushed", async () => {
       const initialSource = new ArrayIterator<RDF.Bindings>([
-        BF.bindings([[ DF.variable('x'), DF.literal('1') ]]),
-        BF.bindings([[ DF.variable('x'), DF.literal('2') ]]),
-        BF.bindings([[ DF.variable('x'), DF.literal('3') ]]),
+        BF.bindings([[DF.variable("x"), DF.literal("1")]]),
+        BF.bindings([[DF.variable("x"), DF.literal("2")]]),
+        BF.bindings([[DF.variable("x"), DF.literal("3")]]),
       ]);
 
       stream = new BindingsStreamRestart(
         initialSource,
         { autoStart: false },
-        [ initialSource ],
-        async() => new ArrayIterator<RDF.Bindings>([]),
+        [initialSource],
+        async () => new ArrayIterator<RDF.Bindings>([]),
         hashFunction,
       );
 
@@ -121,18 +121,18 @@ describe('BindingsStreamRestart', () => {
       expect(stream.totalBindingsProduced).toBe(3);
     });
 
-    it('should not count duplicate bindings when swapping sources', async() => {
-      const binding1 = BF.bindings([[ DF.variable('x'), DF.literal('1') ]]);
-      const binding2 = BF.bindings([[ DF.variable('x'), DF.literal('2') ]]);
+    it("should not count duplicate bindings when swapping sources", async () => {
+      const binding1 = BF.bindings([[DF.variable("x"), DF.literal("1")]]);
+      const binding2 = BF.bindings([[DF.variable("x"), DF.literal("2")]]);
 
-      const source1 = new ArrayIterator<RDF.Bindings>([ binding1, binding2 ]);
-      const source2 = new ArrayIterator<RDF.Bindings>([ binding1, binding2 ]);
+      const source1 = new ArrayIterator<RDF.Bindings>([binding1, binding2]);
+      const source2 = new ArrayIterator<RDF.Bindings>([binding1, binding2]);
 
       stream = new BindingsStreamRestart(
         source1,
         { autoStart: false },
-        [ source1, source2 ],
-        async() => source2,
+        [source1, source2],
+        async () => source2,
         hashFunction,
       );
 
@@ -148,7 +148,7 @@ describe('BindingsStreamRestart', () => {
     });
   });
 
-  describe('swapSource', () => {
+  describe("swapSource", () => {
     let stream: BindingsStreamRestart;
 
     afterEach(() => {
@@ -157,18 +157,18 @@ describe('BindingsStreamRestart', () => {
       }
     });
 
-    it('should switch to a new source when swapSource is called', async() => {
-      const binding1 = BF.bindings([[ DF.variable('x'), DF.literal('1') ]]);
-      const binding2 = BF.bindings([[ DF.variable('x'), DF.literal('2') ]]);
+    it("should switch to a new source when swapSource is called", async () => {
+      const binding1 = BF.bindings([[DF.variable("x"), DF.literal("1")]]);
+      const binding2 = BF.bindings([[DF.variable("x"), DF.literal("2")]]);
 
-      const source1 = new ArrayIterator<RDF.Bindings>([ binding1, binding2 ]);
-      const source2 = new ArrayIterator<RDF.Bindings>([ binding1, binding2 ]);
+      const source1 = new ArrayIterator<RDF.Bindings>([binding1, binding2]);
+      const source2 = new ArrayIterator<RDF.Bindings>([binding1, binding2]);
 
       stream = new BindingsStreamRestart(
         source1,
         { autoStart: true },
-        [ source1, source2 ],
-        async() => source2,
+        [source1, source2],
+        async () => source2,
         hashFunction,
       );
 
@@ -183,17 +183,17 @@ describe('BindingsStreamRestart', () => {
       expect(results.length).toBeGreaterThanOrEqual(2);
     });
 
-    it('should filter duplicates after swapping sources', async() => {
-      const binding1 = BF.bindings([[ DF.variable('x'), DF.literal('1') ]]);
+    it("should filter duplicates after swapping sources", async () => {
+      const binding1 = BF.bindings([[DF.variable("x"), DF.literal("1")]]);
 
-      const source1 = new ArrayIterator<RDF.Bindings>([ binding1 ]);
-      const source2 = new ArrayIterator<RDF.Bindings>([ binding1 ]);
+      const source1 = new ArrayIterator<RDF.Bindings>([binding1]);
+      const source2 = new ArrayIterator<RDF.Bindings>([binding1]);
 
       stream = new BindingsStreamRestart(
         source1,
         { autoStart: true },
-        [ source1, source2 ],
-        async() => source2,
+        [source1, source2],
+        async () => source2,
         hashFunction,
       );
 
@@ -208,18 +208,18 @@ describe('BindingsStreamRestart', () => {
       expect(results).toHaveLength(1);
     });
 
-    it('should produce new bindings after swapping to a source with different bindings', async() => {
-      const binding1 = BF.bindings([[ DF.variable('x'), DF.literal('1') ]]);
-      const binding2 = BF.bindings([[ DF.variable('x'), DF.literal('2') ]]);
+    it("should produce new bindings after swapping to a source with different bindings", async () => {
+      const binding1 = BF.bindings([[DF.variable("x"), DF.literal("1")]]);
+      const binding2 = BF.bindings([[DF.variable("x"), DF.literal("2")]]);
 
-      const source1 = new ArrayIterator<RDF.Bindings>([ binding1 ]);
-      const source2 = new ArrayIterator<RDF.Bindings>([ binding2 ]);
+      const source1 = new ArrayIterator<RDF.Bindings>([binding1]);
+      const source2 = new ArrayIterator<RDF.Bindings>([binding2]);
 
       stream = new BindingsStreamRestart(
         source1,
         { autoStart: true },
-        [ source1, source2 ],
-        async() => source2,
+        [source1, source2],
+        async () => source2,
         hashFunction,
       );
 
@@ -229,11 +229,11 @@ describe('BindingsStreamRestart', () => {
       }
 
       expect(results.length).toBeGreaterThanOrEqual(1);
-      expect(results[0].get('x')?.value).toBe('1');
+      expect(results[0].get("x")?.value).toBe("1");
     });
   });
 
-  describe('_push', () => {
+  describe("_push", () => {
     let stream: BindingsStreamRestart;
 
     afterEach(() => {
@@ -242,17 +242,17 @@ describe('BindingsStreamRestart', () => {
       }
     });
 
-    it('should push unique bindings', async() => {
+    it("should push unique bindings", async () => {
       const initialSource = new ArrayIterator<RDF.Bindings>([
-        BF.bindings([[ DF.variable('x'), DF.literal('1') ]]),
-        BF.bindings([[ DF.variable('x'), DF.literal('2') ]]),
+        BF.bindings([[DF.variable("x"), DF.literal("1")]]),
+        BF.bindings([[DF.variable("x"), DF.literal("2")]]),
       ]);
 
       stream = new BindingsStreamRestart(
         initialSource,
         { autoStart: false },
-        [ initialSource ],
-        async() => new ArrayIterator<RDF.Bindings>([]),
+        [initialSource],
+        async () => new ArrayIterator<RDF.Bindings>([]),
         hashFunction,
       );
 
@@ -264,18 +264,18 @@ describe('BindingsStreamRestart', () => {
       expect(results).toHaveLength(2);
     });
 
-    it('should filter bindings with same hash across sources', async() => {
-      const binding1 = BF.bindings([[ DF.variable('x'), DF.literal('1') ]]);
-      const binding2 = BF.bindings([[ DF.variable('x'), DF.literal('2') ]]);
+    it("should filter bindings with same hash across sources", async () => {
+      const binding1 = BF.bindings([[DF.variable("x"), DF.literal("1")]]);
+      const binding2 = BF.bindings([[DF.variable("x"), DF.literal("2")]]);
 
-      const source1 = new ArrayIterator<RDF.Bindings>([ binding1, binding2 ]);
-      const source2 = new ArrayIterator<RDF.Bindings>([ binding1, binding2 ]);
+      const source1 = new ArrayIterator<RDF.Bindings>([binding1, binding2]);
+      const source2 = new ArrayIterator<RDF.Bindings>([binding1, binding2]);
 
       stream = new BindingsStreamRestart(
         source1,
         { autoStart: false },
-        [ source1, source2 ],
-        async() => source2,
+        [source1, source2],
+        async () => source2,
         hashFunction,
       );
 
@@ -290,17 +290,17 @@ describe('BindingsStreamRestart', () => {
       expect(results).toHaveLength(2);
     });
 
-    it('should handle bindings with different hashes correctly', async() => {
+    it("should handle bindings with different hashes correctly", async () => {
       const initialSource = new ArrayIterator<RDF.Bindings>([
-        BF.bindings([[ DF.variable('a'), DF.literal('1') ]]),
-        BF.bindings([[ DF.variable('b'), DF.literal('2') ]]),
+        BF.bindings([[DF.variable("a"), DF.literal("1")]]),
+        BF.bindings([[DF.variable("b"), DF.literal("2")]]),
       ]);
 
       stream = new BindingsStreamRestart(
         initialSource,
         { autoStart: false },
-        [ initialSource ],
-        async() => new ArrayIterator<RDF.Bindings>([]),
+        [initialSource],
+        async () => new ArrayIterator<RDF.Bindings>([]),
         hashFunction,
       );
 
@@ -310,12 +310,12 @@ describe('BindingsStreamRestart', () => {
       }
 
       expect(results).toHaveLength(2);
-      expect(results[0].get('a')?.value).toBe('1');
-      expect(results[1].get('b')?.value).toBe('2');
+      expect(results[0].get("a")?.value).toBe("1");
+      expect(results[1].get("b")?.value).toBe("2");
     });
   });
 
-  describe('swapSource edge cases', () => {
+  describe("swapSource edge cases", () => {
     let stream: BindingsStreamRestart;
 
     afterEach(() => {
@@ -324,18 +324,18 @@ describe('BindingsStreamRestart', () => {
       }
     });
 
-    it('should trigger source destruction and reload when swapping with valid active source', async() => {
-      const binding1 = BF.bindings([[ DF.variable('x'), DF.literal('1') ]]);
-      const binding2 = BF.bindings([[ DF.variable('x'), DF.literal('2') ]]);
+    it("should trigger source destruction and reload when swapping with valid active source", async () => {
+      const binding1 = BF.bindings([[DF.variable("x"), DF.literal("1")]]);
+      const binding2 = BF.bindings([[DF.variable("x"), DF.literal("2")]]);
 
-      const source1 = new ArrayIterator<RDF.Bindings>([ binding1 ]);
-      const source2 = new ArrayIterator<RDF.Bindings>([ binding2 ]);
+      const source1 = new ArrayIterator<RDF.Bindings>([binding1]);
+      const source2 = new ArrayIterator<RDF.Bindings>([binding2]);
 
       stream = new BindingsStreamRestart(
         source1,
         { autoStart: true },
-        [ source1, source2 ],
-        async() => source2,
+        [source1, source2],
+        async () => source2,
         hashFunction,
       );
 
@@ -349,17 +349,17 @@ describe('BindingsStreamRestart', () => {
       expect(results.length).toBeGreaterThanOrEqual(0);
     });
 
-    it('should filter duplicates from new source using bindingsFromPreviousSources', async() => {
-      const binding1 = BF.bindings([[ DF.variable('x'), DF.literal('1') ]]);
+    it("should filter duplicates from new source using bindingsFromPreviousSources", async () => {
+      const binding1 = BF.bindings([[DF.variable("x"), DF.literal("1")]]);
 
-      const source1 = new ArrayIterator<RDF.Bindings>([ binding1, binding1 ]);
-      const source2 = new ArrayIterator<RDF.Bindings>([ binding1 ]);
+      const source1 = new ArrayIterator<RDF.Bindings>([binding1, binding1]);
+      const source2 = new ArrayIterator<RDF.Bindings>([binding1]);
 
       stream = new BindingsStreamRestart(
         source1,
         { autoStart: true },
-        [ source1, source2 ],
-        async() => source2,
+        [source1, source2],
+        async () => source2,
         hashFunction,
       );
 
@@ -374,17 +374,17 @@ describe('BindingsStreamRestart', () => {
       expect(results).toHaveLength(2);
     });
 
-    it('should use bindingsFromCurrentSource count when it is less than bindingsFromPreviousSources', async() => {
-      const binding1 = BF.bindings([[ DF.variable('x'), DF.literal('1') ]]);
+    it("should use bindingsFromCurrentSource count when it is less than bindingsFromPreviousSources", async () => {
+      const binding1 = BF.bindings([[DF.variable("x"), DF.literal("1")]]);
 
-      const source1 = new ArrayIterator<RDF.Bindings>([ binding1, binding1 ]);
-      const source2 = new ArrayIterator<RDF.Bindings>([ binding1 ]);
+      const source1 = new ArrayIterator<RDF.Bindings>([binding1, binding1]);
+      const source2 = new ArrayIterator<RDF.Bindings>([binding1]);
 
       stream = new BindingsStreamRestart(
         source1,
         { autoStart: true },
-        [ source1, source2 ],
-        async() => source2,
+        [source1, source2],
+        async () => source2,
         hashFunction,
       );
 
@@ -400,7 +400,7 @@ describe('BindingsStreamRestart', () => {
     });
   });
 
-  describe('destroy', () => {
+  describe("destroy", () => {
     let stream: BindingsStreamRestart;
 
     afterEach(() => {
@@ -409,22 +409,22 @@ describe('BindingsStreamRestart', () => {
       }
     });
 
-    it('should destroy all original inputs', () => {
+    it("should destroy all original inputs", () => {
       const source1 = new ArrayIterator<RDF.Bindings>([
-        BF.bindings([[ DF.variable('x'), DF.literal('1') ]]),
+        BF.bindings([[DF.variable("x"), DF.literal("1")]]),
       ]);
       const source2 = new ArrayIterator<RDF.Bindings>([
-        BF.bindings([[ DF.variable('x'), DF.literal('2') ]]),
+        BF.bindings([[DF.variable("x"), DF.literal("2")]]),
       ]);
 
-      const destroy1 = jest.spyOn(source1, 'destroy');
-      const destroy2 = jest.spyOn(source2, 'destroy');
+      const destroy1 = jest.spyOn(source1, "destroy");
+      const destroy2 = jest.spyOn(source2, "destroy");
 
       stream = new BindingsStreamRestart(
         source1,
         { autoStart: false },
-        [ source1, source2 ],
-        async() => new ArrayIterator<RDF.Bindings>([]),
+        [source1, source2],
+        async () => new ArrayIterator<RDF.Bindings>([]),
         hashFunction,
       );
 
@@ -435,7 +435,7 @@ describe('BindingsStreamRestart', () => {
     });
   });
 
-  describe('iterator behavior', () => {
+  describe("iterator behavior", () => {
     let stream: BindingsStreamRestart;
 
     afterEach(() => {
@@ -444,18 +444,18 @@ describe('BindingsStreamRestart', () => {
       }
     });
 
-    it('should be iterable with for-await-of', async() => {
+    it("should be iterable with for-await-of", async () => {
       const initialSource = new ArrayIterator<RDF.Bindings>([
-        BF.bindings([[ DF.variable('x'), DF.literal('1') ]]),
-        BF.bindings([[ DF.variable('x'), DF.literal('2') ]]),
-        BF.bindings([[ DF.variable('x'), DF.literal('3') ]]),
+        BF.bindings([[DF.variable("x"), DF.literal("1")]]),
+        BF.bindings([[DF.variable("x"), DF.literal("2")]]),
+        BF.bindings([[DF.variable("x"), DF.literal("3")]]),
       ]);
 
       stream = new BindingsStreamRestart(
         initialSource,
         { autoStart: false },
-        [ initialSource ],
-        async() => new ArrayIterator<RDF.Bindings>([]),
+        [initialSource],
+        async () => new ArrayIterator<RDF.Bindings>([]),
         hashFunction,
       );
 
@@ -467,14 +467,14 @@ describe('BindingsStreamRestart', () => {
       expect(results).toHaveLength(3);
     });
 
-    it('should handle empty source', async() => {
+    it("should handle empty source", async () => {
       const initialSource = new ArrayIterator<RDF.Bindings>([]);
 
       stream = new BindingsStreamRestart(
         initialSource,
         { autoStart: false },
-        [ initialSource ],
-        async() => new ArrayIterator<RDF.Bindings>([]),
+        [initialSource],
+        async () => new ArrayIterator<RDF.Bindings>([]),
         hashFunction,
       );
 
@@ -487,17 +487,17 @@ describe('BindingsStreamRestart', () => {
       expect(stream.totalBindingsProduced).toBe(0);
     });
 
-    it('should handle multiple bindings with same value on different variables', async() => {
+    it("should handle multiple bindings with same value on different variables", async () => {
       const initialSource = new ArrayIterator<RDF.Bindings>([
-        BF.bindings([[ DF.variable('x'), DF.literal('1') ]]),
-        BF.bindings([[ DF.variable('y'), DF.literal('1') ]]),
+        BF.bindings([[DF.variable("x"), DF.literal("1")]]),
+        BF.bindings([[DF.variable("y"), DF.literal("1")]]),
       ]);
 
       stream = new BindingsStreamRestart(
         initialSource,
         { autoStart: false },
-        [ initialSource ],
-        async() => new ArrayIterator<RDF.Bindings>([]),
+        [initialSource],
+        async () => new ArrayIterator<RDF.Bindings>([]),
         hashFunction,
       );
 

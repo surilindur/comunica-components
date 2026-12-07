@@ -19,6 +19,7 @@ $ yarn add @comunica/actor-rdf-metadata-extract-link-filter-void
 ## Configure
 
 After installing, this package can be added to your engine's configuration as follows:
+
 ```json
 {
   "@context": [

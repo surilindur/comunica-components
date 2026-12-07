@@ -2,11 +2,11 @@ import type {
   IActorContextPreprocessOutput,
   IActorContextPreprocessArgs,
   IActionContextPreprocess,
-} from '@comunica/bus-context-preprocess';
-import { ActorContextPreprocess } from '@comunica/bus-context-preprocess';
-import { KeysRdfResolveHypermediaLinks } from '@comunica/context-entries-link-traversal';
-import type { IAction, IActorTest, TestResult } from '@comunica/core';
-import { passTestVoid } from '@comunica/core';
+} from "@comunica/bus-context-preprocess";
+import { ActorContextPreprocess } from "@comunica/bus-context-preprocess";
+import { KeysRdfResolveHypermediaLinks } from "@comunica/context-entries-link-traversal";
+import type { IAction, IActorTest, TestResult } from "@comunica/core";
+import { passTestVoid } from "@comunica/core";
 
 /**
  * A comunica Set Defaults Context Preprocess Actor.

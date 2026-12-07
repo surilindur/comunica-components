@@ -17,6 +17,7 @@ $ yarn add @comunica/actor-rdf-metadata-accumulate-cardinality-void
 ## Configure
 
 After installing, this package can be added to your engine's configuration as follows:
+
 ```json
 {
   "@context": [
@@ -33,4 +34,4 @@ After installing, this package can be added to your engine's configuration as fo
 
 ### Config Parameters
 
-* `predicateBasedEstimation`: Whether the actor should only perform predicate-based estimation over triple patterns. Defaults to `false`.
+- `predicateBasedEstimation`: Whether the actor should only perform predicate-based estimation over triple patterns. Defaults to `false`.

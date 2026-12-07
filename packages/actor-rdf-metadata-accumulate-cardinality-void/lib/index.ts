@@ -1,1 +1,1 @@
-export * from './ActorRdfMetadataAccumulateCardinalityVoid';
+export * from "./ActorRdfMetadataAccumulateCardinalityVoid";

@@ -1,8 +1,13 @@
-import type { IActionHttp, IActorHttpOutput, IActorHttpArgs, MediatorHttp } from '@comunica/bus-http';
-import { ActorHttp } from '@comunica/bus-http';
-import type { TestResult } from '@comunica/core';
-import { ActionContextKey, failTest, passTest } from '@comunica/core';
-import type { IMediatorTypeTime } from '@comunica/mediatortype-time';
+import type {
+  IActionHttp,
+  IActorHttpOutput,
+  IActorHttpArgs,
+  MediatorHttp,
+} from "@comunica/bus-http";
+import { ActorHttp } from "@comunica/bus-http";
+import type { TestResult } from "@comunica/core";
+import { ActionContextKey, failTest, passTest } from "@comunica/core";
+import type { IMediatorTypeTime } from "@comunica/mediatortype-time";
 
 export class ActorHttpDelay extends ActorHttp {
   private readonly minimum: number;
@@ -10,7 +15,9 @@ export class ActorHttpDelay extends ActorHttp {
   private readonly mediatorHttp: MediatorHttp;
 
   // Context key to indicate that the actor has already wrapped the given request
-  private static readonly keyWrapped = new ActionContextKey<boolean>('urn:comunica:actor-http-delay#wrapped');
+  private static readonly keyWrapped = new ActionContextKey<boolean>(
+    "urn:comunica:actor-http-delay#wrapped",
+  );
 
   public constructor(args: IActorHttpLimitRateArgs) {
     super(args);
@@ -33,11 +40,11 @@ export class ActorHttpDelay extends ActorHttp {
     const requestUrl = ActorHttp.getInputUrl(action.input);
     const requestDelay = Math.round(this.minimum + Math.random() * this.range);
 
-    this.logDebug(action.context, 'Delaying request', () => ({
+    this.logDebug(action.context, "Delaying request", () => ({
       url: requestUrl.href,
       delay: requestDelay,
     }));
-    await new Promise(resolve => setTimeout(resolve, requestDelay));
+    await new Promise((resolve) => setTimeout(resolve, requestDelay));
 
     return this.mediatorHttp.mediate({
       ...action,

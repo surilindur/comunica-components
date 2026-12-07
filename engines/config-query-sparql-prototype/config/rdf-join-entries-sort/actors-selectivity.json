@@ -9,7 +9,9 @@
     {
       "@id": "urn:comunica:default:rdf-join-entries-sort/actors#selectivity",
       "@type": "ActorRdfJoinEntriesSortSelectivity",
-      "mediatorJoinSelectivity": { "@id": "urn:comunica:default:rdf-join-selectivity/mediators#main" }
+      "mediatorJoinSelectivity": {
+        "@id": "urn:comunica:default:rdf-join-selectivity/mediators#main"
+      }
     }
   ]
 }

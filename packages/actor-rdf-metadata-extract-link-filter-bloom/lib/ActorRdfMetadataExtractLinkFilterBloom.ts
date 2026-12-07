@@ -2,18 +2,18 @@ import type {
   IActionRdfMetadataExtract,
   IActorRdfMetadataExtractArgs,
   IActorRdfMetadataExtractOutput,
-} from '@comunica/bus-rdf-metadata-extract';
-import { ActorRdfMetadataExtract } from '@comunica/bus-rdf-metadata-extract';
-import { KeysInitQuery } from '@comunica/context-entries';
-import { KeysRdfResolveHypermediaLinks } from '@comunica/context-entries-link-traversal';
-import type { IActorTest, TestResult } from '@comunica/core';
-import { failTest, passTestVoid } from '@comunica/core';
-import type { LinkFilter } from '@comunica/types-link-traversal';
-import type { Algebra } from '@comunica/utils-algebra';
-import { algebraUtils } from '@comunica/utils-algebra';
-import type * as RDF from '@rdfjs/types';
-import { Bloem } from 'bloem';
-import { mem } from './vocabularies';
+} from "@comunica/bus-rdf-metadata-extract";
+import { ActorRdfMetadataExtract } from "@comunica/bus-rdf-metadata-extract";
+import { KeysInitQuery } from "@comunica/context-entries";
+import { KeysRdfResolveHypermediaLinks } from "@comunica/context-entries-link-traversal";
+import type { IActorTest, TestResult } from "@comunica/core";
+import { failTest, passTestVoid } from "@comunica/core";
+import type { LinkFilter } from "@comunica/types-link-traversal";
+import type { Algebra } from "@comunica/utils-algebra";
+import { algebraUtils } from "@comunica/utils-algebra";
+import type * as RDF from "@rdfjs/types";
+import { Bloem } from "bloem";
+import { mem } from "./vocabularies";
 
 export class ActorRdfMetadataExtractLinkFilterBloom extends ActorRdfMetadataExtract {
   public constructor(args: IActorRdfMetadataExtractArgs) {
@@ -39,8 +39,8 @@ export class ActorRdfMetadataExtractLinkFilterBloom extends ActorRdfMetadataExtr
       const projectedResources: Record<string, string> = {};
 
       action.metadata
-        .on('error', reject)
-        .on('data', (quad: RDF.Quad) => {
+        .on("error", reject)
+        .on("data", (quad: RDF.Quad) => {
           switch (quad.predicate.value) {
             case mem.sourceCollection:
               sourceCollections[quad.subject.value] = quad.object.value;
@@ -64,11 +64,11 @@ export class ActorRdfMetadataExtractLinkFilterBloom extends ActorRdfMetadataExtr
               projectedResources[quad.subject.value] = quad.object.value;
               break;
             case mem.binaryRepresentation:
-              hashBuffer[quad.subject.value] = Buffer.from(quad.object.value, 'base64');
+              hashBuffer[quad.subject.value] = Buffer.from(quad.object.value, "base64");
               break;
           }
         })
-        .on('end', () => {
+        .on("end", () => {
           const linkFilters = action.context.getSafe(KeysRdfResolveHypermediaLinks.linkFilters);
           const query = action.context.getSafe(KeysInitQuery.query);
           const queryPatterns = ActorRdfMetadataExtractLinkFilterBloom.extractPatterns(query);
@@ -79,24 +79,28 @@ export class ActorRdfMetadataExtractLinkFilterBloom extends ActorRdfMetadataExtr
             hashBuffer,
             hashFunctions,
           );
-          const ignoredUriPrefixes = ActorRdfMetadataExtractLinkFilterBloom.determineUriPrefixesToIgnore(
-            queryPatterns,
-            bloomFilters,
-            sourceCollections,
-            memberCollections,
-            projectedProperties,
-            projectedResources,
+          const ignoredUriPrefixes =
+            ActorRdfMetadataExtractLinkFilterBloom.determineUriPrefixesToIgnore(
+              queryPatterns,
+              bloomFilters,
+              sourceCollections,
+              memberCollections,
+              projectedProperties,
+              projectedResources,
+            );
+          const additionalLinkFilters = ignoredUriPrefixes.map(
+            (uriPrefix): LinkFilter =>
+              (link) => {
+                const ignore = link.url.startsWith(uriPrefix);
+                if (ignore) {
+                  this.logWarn(action.context, `Ignoring link: ${link.url}`);
+                }
+                return !ignore;
+              },
           );
-          const additionalLinkFilters = ignoredUriPrefixes.map((uriPrefix): LinkFilter => (link) => {
-            const ignore = link.url.startsWith(uriPrefix);
-            if (ignore) {
-              this.logWarn(action.context, `Ignoring link: ${link.url}`);
-            }
-            return !ignore;
-          });
           linkFilters.push(...additionalLinkFilters);
 
-          resolve({ metadata: {}});
+          resolve({ metadata: {} });
         });
     });
   }
@@ -140,7 +144,7 @@ export class ActorRdfMetadataExtractLinkFilterBloom extends ActorRdfMetadataExtr
     // to not contain query-relevant data, unless their Bloom filters prove otherwise.
     const datasetsToIgnore = new Set<string>(Object.values(sourceCollections));
 
-    for (const [ filterUri, memberCollectionUri ] of Object.entries(memberCollections)) {
+    for (const [filterUri, memberCollectionUri] of Object.entries(memberCollections)) {
       const datasetUri = sourceCollections[memberCollectionUri];
       const bloomFilter = bloomFilters[filterUri];
       const bloomFilterTargetProperty = projectedProperties[memberCollectionUri];
@@ -152,71 +156,41 @@ export class ActorRdfMetadataExtractLinkFilterBloom extends ActorRdfMetadataExtr
         (bloomFilterTargetProperty || bloomFilterTargetResource)
       ) {
         for (const pattern of queryPatterns) {
-          if (bloomFilterTargetProperty &&
-            (
-              // If the query has a variable predicate, there may be matching data in the dataset.
-              pattern.predicate.termType === 'Variable' ||
-              (
-                pattern.predicate.value === bloomFilterTargetProperty &&
-                (
-                  // If the predicate occurs with only variables, there may be matching data.
-                  (
-                    pattern.subject.termType === 'Variable' &&
-                    pattern.object.termType === 'Variable'
-                  ) ||
+          if (
+            bloomFilterTargetProperty &&
+            // If the query has a variable predicate, there may be matching data in the dataset.
+            (pattern.predicate.termType === "Variable" ||
+              (pattern.predicate.value === bloomFilterTargetProperty &&
+                // If the predicate occurs with only variables, there may be matching data.
+                ((pattern.subject.termType === "Variable" &&
+                  pattern.object.termType === "Variable") ||
                   // If one of the values with the predicate are in the filter, there are matches.
-                  (
-                    pattern.subject.termType !== 'Variable' &&
-                    bloomFilter.has(Buffer.from(pattern.subject.value))
-                  ) ||
-                  (
-                    pattern.object.termType !== 'Variable' &&
-                    bloomFilter.has(Buffer.from(pattern.object.value))
-                  )
-                )
-              )
-            )) {
+                  (pattern.subject.termType !== "Variable" &&
+                    bloomFilter.has(Buffer.from(pattern.subject.value))) ||
+                  (pattern.object.termType !== "Variable" &&
+                    bloomFilter.has(Buffer.from(pattern.object.value))))))
+          ) {
             datasetsToIgnore.delete(datasetUri);
             break;
           }
           if (
             bloomFilterTargetResource &&
-            (
-              (
-                // If the query has a pattern with all variables, there may be matches.
-                pattern.subject.termType === 'Variable' &&
-                pattern.predicate.termType === 'Variable' &&
-                pattern.object.termType === 'Variable'
-              ) ||
-              (
-                pattern.subject.termType !== 'Variable' &&
+            (// If the query has a pattern with all variables, there may be matches.
+            (pattern.subject.termType === "Variable" &&
+              pattern.predicate.termType === "Variable" &&
+              pattern.object.termType === "Variable") ||
+              (pattern.subject.termType !== "Variable" &&
                 pattern.subject.value === bloomFilterTargetResource &&
-                (
-                  (
-                    pattern.predicate.termType !== 'Variable' &&
-                    bloomFilter.has(Buffer.from(pattern.predicate.value))
-                  ) ||
-                  (
-                    pattern.object.termType !== 'Variable' &&
-                    bloomFilter.has(Buffer.from(pattern.object.value))
-                  )
-                )
-              ) ||
-              (
-                pattern.object.termType !== 'Variable' &&
+                ((pattern.predicate.termType !== "Variable" &&
+                  bloomFilter.has(Buffer.from(pattern.predicate.value))) ||
+                  (pattern.object.termType !== "Variable" &&
+                    bloomFilter.has(Buffer.from(pattern.object.value))))) ||
+              (pattern.object.termType !== "Variable" &&
                 pattern.object.value === bloomFilterTargetResource &&
-                (
-                  (
-                    pattern.predicate.termType !== 'Variable' &&
-                    bloomFilter.has(Buffer.from(pattern.predicate.value))
-                  ) ||
-                  (
-                    pattern.subject.termType !== 'Variable' &&
-                    bloomFilter.has(Buffer.from(pattern.subject.value))
-                  )
-                )
-              )
-            )
+                ((pattern.predicate.termType !== "Variable" &&
+                  bloomFilter.has(Buffer.from(pattern.predicate.value))) ||
+                  (pattern.subject.termType !== "Variable" &&
+                    bloomFilter.has(Buffer.from(pattern.subject.value))))))
           ) {
             datasetsToIgnore.delete(datasetUri);
             break;
@@ -225,7 +199,7 @@ export class ActorRdfMetadataExtractLinkFilterBloom extends ActorRdfMetadataExtr
       }
     }
 
-    return [ ...datasetsToIgnore.values() ];
+    return [...datasetsToIgnore.values()];
   }
 
   public static extractPatterns(operation: Algebra.Operation): Algebra.Pattern[] {
@@ -233,7 +207,7 @@ export class ActorRdfMetadataExtractLinkFilterBloom extends ActorRdfMetadataExtr
     algebraUtils.visitOperation(operation, {
       pattern: {
         preVisitor: () => ({ continue: false }),
-        visitor: op => patterns.push(op),
+        visitor: (op) => patterns.push(op),
       },
     });
     return patterns;
