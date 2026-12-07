@@ -63,7 +63,12 @@ jobs:
       - name: Execute unit tests
         run: yarn run test
       - name: Execute specification tests
-        run: yarn run test:spec
+        uses: nick-fields/retry@ad984534de44a9489a53aefd81eb77f87c70dc60 # v4.0.0
+        with:
+          timeout_minutes: 5
+          max_attempts: 3
+          # Retry because of https://github.com/rubensworks/rdf-test-suite.js/issues/64
+          command: yarn run test:spec
       - name: Execute system tests
         run: yarn run test:system
       - name: Submit coverage results
