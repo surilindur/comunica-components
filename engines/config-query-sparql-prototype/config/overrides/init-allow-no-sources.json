@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://linkedsoftwaredependencies.org/bundles/npm/@comunica/actor-init-query/^5.0.0/components/context.jsonld"
+  ],
+  "@graph": [
+    {
+      "@id": "urn:comunica:default:init/actors#query-allow-no-sources",
+      "@type": "Override",
+      "overrideInstance": {
+        "@id": "urn:comunica:default:init/actors#query"
+      },
+      "overrideSteps": [
+        {
+          "@type": "OverrideParameters",
+          "overrideValue": {
+            "@type": "ActorInitQuery",
+            "allowNoSources": true
+          }
+        }
+      ]
+    }
+  ]
+}

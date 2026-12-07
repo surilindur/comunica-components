@@ -2,10 +2,27 @@
   "comment": "Adaptation of the default config for link traversal via overrides",
   "@context": [
     "https://linkedsoftwaredependencies.org/bundles/npm/@comunica/config-query-sparql/^5.0.0/components/context.jsonld",
+    "https://linkedsoftwaredependencies.org/bundles/npm/@comunica/config-query-sparql-link-traversal/^0.0.0/components/context.jsonld",
     "https://linkedsoftwaredependencies.org/bundles/npm/@comunica/config-query-sparql-prototype/^0.0.0/components/context.jsonld"
   ],
   "import": [
     "ccqs:config/config-default-v5-4-1.json",
+    "ccqslt:config/context-preprocess/actors.json",
+    "ccqslt:config/extract-links/mediators.json",
+    "ccqslt:config/factory-aggregated-store/actors.json",
+    "ccqslt:config/factory-aggregated-store/mediators.json",
+    "ccqslt:config/optimize-query-operation/actors.json",
+    "ccqsp:config/overrides/query-source-identify.json",
+    "ccqslt:config/query-source-identify-hypermedia/actors.json",
+    "ccqslt:config/rdf-metadata-extract/actors/traverse.json",
+    "ccqslt:config/rdf-resolve-hypermedia-links/actors/traverse.json",
+    "ccqslt:config/extract-links/actors/predicates-common.json",
+    "ccqslt:config/extract-links/actors/predicates-ldp.json",
+    "ccqslt:config/extract-links/actors/links-describedby.json",
+    "ccqslt:config/extract-links/actors/predicates-solidstorage.json",
+    "ccqslt:config/extract-links/actors/quad-pattern-query.json",
+    "ccqslt:config/extract-links/actors/solid-type-index-noinference.json",
+    "ccqsp:config/overrides/join-actor-removals.json",
     "ccqsp:config/overrides/http-remove-wayback.json"
   ]
 }

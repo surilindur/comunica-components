@@ -1,0 +1,15 @@
+{
+  "@context": [
+    "https://linkedsoftwaredependencies.org/bundles/npm/@comunica/config-query-sparql/^5.0.0/components/context.jsonld",
+    "https://linkedsoftwaredependencies.org/bundles/npm/@comunica/config-query-sparql-link-traversal/^0.0.0/components/context.jsonld",
+    "https://linkedsoftwaredependencies.org/bundles/npm/@comunica/actor-query-source-identify-link-traversal/^0.0.0/components/context.jsonld"
+  ],
+  "import": ["ccqslt:config/query-source-identify/actors/link-traversal.json"],
+  "@graph": [
+    {
+      "@id": "urn:comunica:default:query-source-identify/actors#link-traversal",
+      "@type": "ActorQuerySourceIdentifyLinkTraversal",
+      "beforeActors": { "@id": "urn:comunica:default:query-source-identify/actors#hypermedia" }
+    }
+  ]
+}
