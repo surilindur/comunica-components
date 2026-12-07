@@ -471,6 +471,24 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@comunica/actor-bindings-aggregator-factory-extensions@npm:^5.0.0":
+  version: 5.5.1
+  resolution: "@comunica/actor-bindings-aggregator-factory-extensions@npm:5.5.1"
+  dependencies:
+    "@comunica/bus-bindings-aggregator-factory": "npm:^5.5.1"
+    "@comunica/context-entries": "npm:^5.5.1"
+    "@comunica/core": "npm:^5.5.1"
+    "@comunica/types": "npm:^5.5.1"
+    "@comunica/utils-algebra": "npm:^5.5.0"
+    "@comunica/utils-bindings-factory": "npm:^5.5.1"
+    "@comunica/utils-expression-evaluator": "npm:^5.5.1"
+    "@comunica/utils-query-operation": "npm:^5.5.1"
+    "@rdfjs/types": "npm:*"
+    rdf-string: "npm:^2.0.1"
+  checksum: 10/19134e9603c1ed04a04804a19fd92f83184f2bfc7cd0dd674ec31801bd9c27d5234d1522d9b8f8d495be347667a14f80a47a99c0fe04caff4727472d895b586e
+  languageName: node
+  linkType: hard
+
 "@comunica/actor-bindings-aggregator-factory-group-concat@npm:^5.0.0":
   version: 5.5.1
   resolution: "@comunica/actor-bindings-aggregator-factory-group-concat@npm:5.5.1"
@@ -1771,6 +1789,19 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@comunica/actor-http-retry-body@npm:^5.0.0":
+  version: 5.5.1
+  resolution: "@comunica/actor-http-retry-body@npm:5.5.1"
+  dependencies:
+    "@comunica/bus-http": "npm:^5.5.1"
+    "@comunica/context-entries": "npm:^5.5.1"
+    "@comunica/core": "npm:^5.5.1"
+    "@comunica/mediatortype-time": "npm:^5.5.1"
+    readable-stream: "npm:^4.8.0"
+  checksum: 10/2539d79a97817b8114ba029addff4d7813a17e28db9c6ef3e63e5479a984ba05c9b5a0aedd019b00092bac321b1f70b4451ae0af8523ae78b5074774e79ea475
+  languageName: node
+  linkType: hard
+
 "@comunica/actor-http-retry@npm:^5.0.0":
   version: 5.5.1
   resolution: "@comunica/actor-http-retry@npm:5.5.1"
@@ -1831,6 +1862,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@comunica/actor-optimize-query-operation-annotate-union-order@npm:^5.0.0":
+  version: 5.5.1
+  resolution: "@comunica/actor-optimize-query-operation-annotate-union-order@npm:5.5.1"
+  dependencies:
+    "@comunica/bus-optimize-query-operation": "npm:^5.5.1"
+    "@comunica/core": "npm:^5.5.1"
+    "@comunica/utils-algebra": "npm:^5.5.0"
+  checksum: 10/82b00fc41961837ddd611c5c6833e13fe5af683a0081b150ee739139142d0ae77da070cafd4d91d7d35e780d22f533997aa46fb41bd59031faff03b6e25a100f
+  languageName: node
+  linkType: hard
+
 "@comunica/actor-optimize-query-operation-assign-sources-exhaustive@npm:^5.0.0":
   version: 5.5.1
   resolution: "@comunica/actor-optimize-query-operation-assign-sources-exhaustive@npm:5.5.1"
@@ -1882,6 +1924,22 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@comunica/actor-optimize-query-operation-distinct-terms-pushdown@npm:^5.0.0":
+  version: 5.5.1
+  resolution: "@comunica/actor-optimize-query-operation-distinct-terms-pushdown@npm:5.5.1"
+  dependencies:
+    "@comunica/bus-optimize-query-operation": "npm:^5.5.1"
+    "@comunica/context-entries": "npm:^5.5.1"
+    "@comunica/core": "npm:^5.5.1"
+    "@comunica/types": "npm:^5.5.1"
+    "@comunica/utils-algebra": "npm:^5.5.0"
+    "@comunica/utils-query-operation": "npm:^5.5.1"
+    "@rdfjs/types": "npm:*"
+    rdf-terms: "npm:^2.0.0"
+  checksum: 10/8391f689f6f961377aa1cbd8730ec6784f270f0ac5329e1c7db54c0ac9ad3e75df77c96e0b4bc97b2019cde78649fd7745622c7840f6d3073dc7095b8c0e4dab
+  languageName: node
+  linkType: hard
+
 "@comunica/actor-optimize-query-operation-filter-pushdown@npm:^5.0.0":
   version: 5.5.1
   resolution: "@comunica/actor-optimize-query-operation-filter-pushdown@npm:5.5.1"
@@ -1895,6 +1953,18 @@ __metadata:
     "@rdfjs/types": "npm:*"
     rdf-terms: "npm:^2.0.0"
   checksum: 10/f90698d35b6129bb636e5c7b985b8b9388459c2d6dd4b182fe22b353a06bf856713d7e4449b3d5c25d40dc2307120f9fb507f2c096a8f973ba8989aa1457b55f
+  languageName: node
+  linkType: hard
+
+"@comunica/actor-optimize-query-operation-group-file-sources@npm:^5.0.0":
+  version: 5.5.1
+  resolution: "@comunica/actor-optimize-query-operation-group-file-sources@npm:5.5.1"
+  dependencies:
+    "@comunica/bus-optimize-query-operation": "npm:^5.5.1"
+    "@comunica/bus-query-source-identify": "npm:^5.5.1"
+    "@comunica/context-entries": "npm:^5.5.1"
+    "@comunica/core": "npm:^5.5.1"
+  checksum: 10/ae87267542ec1fdfc1999d94913b46e1621af3b4e64759c36d71a0ae6fb59057016ffbee5556568e0f8b3ff60ae7af2d89a255de90b962b81373cb07ed89d6ba
   languageName: node
   linkType: hard
 
@@ -1972,6 +2042,19 @@ __metadata:
     "@comunica/utils-query-operation": "npm:^5.5.1"
     "@rdfjs/types": "npm:*"
   checksum: 10/99c2230aa01ea245ce11eeeaa8bb95f21e284ab7ecfd95847c267b9a32da1943dcfa158d38f80cd88ebf46c78d63662d43ce43d0b9b95eb6a0158498486e529b
+  languageName: node
+  linkType: hard
+
+"@comunica/actor-optimize-query-operation-path-to-patterns@npm:^5.0.0":
+  version: 5.5.1
+  resolution: "@comunica/actor-optimize-query-operation-path-to-patterns@npm:5.5.1"
+  dependencies:
+    "@comunica/bus-optimize-query-operation": "npm:^5.5.1"
+    "@comunica/context-entries": "npm:^5.5.1"
+    "@comunica/core": "npm:^5.5.1"
+    "@comunica/utils-algebra": "npm:^5.5.0"
+    "@rdfjs/types": "npm:*"
+  checksum: 10/0adf08069d5ac79f2e739c7ad66e452c738fa471086a969dab8c4c488da11f6fe8a5ae17111c4d75be246c28dcfb09fa34574f718d172a2409b0bc820ac22c62
   languageName: node
   linkType: hard
 
@@ -2077,6 +2160,30 @@ __metadata:
     "@comunica/core": "npm:^5.0.0"
     "@comunica/utils-algebra": "npm:^4.0.2"
   checksum: 10/4f0c61668be9b857dc5d8d275cb1ab3bcdc6931431ef76e9cf6b4820ecdf0938b20587ee7767db5d96cebf7fab19c80ce2655b52608bf0711a154ae260a1f772
+  languageName: node
+  linkType: hard
+
+"@comunica/actor-optimize-query-operation-set-sources-from-dataset@npm:^5.0.0":
+  version: 5.5.1
+  resolution: "@comunica/actor-optimize-query-operation-set-sources-from-dataset@npm:5.5.1"
+  dependencies:
+    "@comunica/bus-optimize-query-operation": "npm:^5.5.1"
+    "@comunica/context-entries": "npm:^5.5.1"
+    "@comunica/core": "npm:^5.5.1"
+    "@comunica/types": "npm:^5.5.1"
+    "@comunica/utils-algebra": "npm:^5.5.0"
+  checksum: 10/8dfcf76855fbd64c0516fde3034be34a381f096f4466e01eae87978cc9c8c5c2ed0b470f08775f6cda4b901e9b547e22b943434754b51304c9d4a864e3224598
+  languageName: node
+  linkType: hard
+
+"@comunica/actor-optimize-query-operation-sort-limit-pushdown@npm:^5.0.0":
+  version: 5.5.1
+  resolution: "@comunica/actor-optimize-query-operation-sort-limit-pushdown@npm:5.5.1"
+  dependencies:
+    "@comunica/bus-optimize-query-operation": "npm:^5.5.1"
+    "@comunica/core": "npm:^5.5.1"
+    "@comunica/utils-algebra": "npm:^5.5.0"
+  checksum: 10/92da5cb58cf0c889695b7bc54485b87902f0e8d02275703e9830f086548490f40d7dc03ea5c3dfb45fc31af9ce40e098019f0b287cec09e94600377b3a9db190
   languageName: node
   linkType: hard
 
@@ -2248,6 +2355,20 @@ __metadata:
     "@comunica/utils-algebra": "npm:^5.5.0"
     "@comunica/utils-query-operation": "npm:^5.5.1"
   checksum: 10/e103335fa6dd26a0b2facb0afaa3e984ca76a23c93fc1b935a28adb077de9da40e933333fc41716709b211e1910e196343527ccdd9fe03d2e26e1ed8bb4ff022
+  languageName: node
+  linkType: hard
+
+"@comunica/actor-query-operation-nodes@npm:^5.0.0":
+  version: 5.5.1
+  resolution: "@comunica/actor-query-operation-nodes@npm:5.5.1"
+  dependencies:
+    "@comunica/bus-query-operation": "npm:^5.5.1"
+    "@comunica/context-entries": "npm:^5.5.1"
+    "@comunica/core": "npm:^5.5.1"
+    "@comunica/types": "npm:^5.5.1"
+    "@comunica/utils-algebra": "npm:^5.5.0"
+    "@comunica/utils-query-operation": "npm:^5.5.1"
+  checksum: 10/5ff72cc93323c4638c3ec4d236cf43a59eb753e9502dcfc9960e3b817e700e6afe58190037ca1a8b8eb15d11ca1daa9b0f4c9ffae4f38d7ecf7ff9476f2b06c7
   languageName: node
   linkType: hard
 
@@ -2443,6 +2564,26 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@comunica/actor-query-operation-service@npm:^5.0.0":
+  version: 5.5.1
+  resolution: "@comunica/actor-query-operation-service@npm:5.5.1"
+  dependencies:
+    "@comunica/bus-merge-bindings-context": "npm:^5.5.1"
+    "@comunica/bus-query-operation": "npm:^5.5.1"
+    "@comunica/bus-query-source-identify": "npm:^5.5.1"
+    "@comunica/context-entries": "npm:^5.5.1"
+    "@comunica/core": "npm:^5.5.1"
+    "@comunica/types": "npm:^5.5.1"
+    "@comunica/utils-algebra": "npm:^5.5.0"
+    "@comunica/utils-bindings-factory": "npm:^5.5.1"
+    "@comunica/utils-metadata": "npm:^5.5.1"
+    "@comunica/utils-query-operation": "npm:^5.5.1"
+    "@rdfjs/types": "npm:*"
+    asynciterator: "npm:^3.10.0"
+  checksum: 10/2befb2d653633db52fea5630ef05ff14b26110d91d53e648419b7d449e88e180aa8b2969915eb20e1eb1c30c0bcf0e50a0e576e77428a5057a0c73e61f8f1b37
+  languageName: node
+  linkType: hard
+
 "@comunica/actor-query-operation-slice@npm:^5.0.0":
   version: 5.5.1
   resolution: "@comunica/actor-query-operation-slice@npm:5.5.1"
@@ -2471,6 +2612,24 @@ __metadata:
     "@rdfjs/types": "npm:*"
     asynciterator: "npm:^3.10.0"
   checksum: 10/88988e7d232c3082517edb0183a4a7cc9a598a1c2800aec23c52f98c29afe85b858b611f53c57e792b76ff5afd349211deeda6c8f924a8e4595fc33348b5d02d
+  languageName: node
+  linkType: hard
+
+"@comunica/actor-query-operation-union-ordered@npm:^5.0.0":
+  version: 5.5.1
+  resolution: "@comunica/actor-query-operation-union-ordered@npm:5.5.1"
+  dependencies:
+    "@comunica/actor-query-operation-union": "npm:^5.5.1"
+    "@comunica/bus-query-operation": "npm:^5.5.1"
+    "@comunica/bus-rdf-metadata-accumulate": "npm:^5.5.1"
+    "@comunica/core": "npm:^5.5.1"
+    "@comunica/types": "npm:^5.5.1"
+    "@comunica/utils-algebra": "npm:^5.5.0"
+    "@comunica/utils-iterator": "npm:^5.5.1"
+    "@comunica/utils-query-operation": "npm:^5.5.1"
+    "@rdfjs/types": "npm:*"
+    asynciterator: "npm:^3.10.0"
+  checksum: 10/a61aad467dcfcea096f71590588cc8a5c472b53ce46d77b899060812f4b5819e947ec59b60d33789fab9eb2ba00d19cad2ff5910cd38e38ba39db8622a16189c
   languageName: node
   linkType: hard
 
@@ -2898,6 +3057,22 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@comunica/actor-query-source-identify-compositefile@npm:^5.0.0":
+  version: 5.5.1
+  resolution: "@comunica/actor-query-source-identify-compositefile@npm:5.5.1"
+  dependencies:
+    "@comunica/actor-query-source-identify-rdfjs": "npm:^5.5.1"
+    "@comunica/bus-merge-bindings-context": "npm:^5.5.1"
+    "@comunica/bus-query-source-identify": "npm:^5.5.1"
+    "@comunica/context-entries": "npm:^5.5.1"
+    "@comunica/core": "npm:^5.5.1"
+    "@comunica/utils-algebra": "npm:^5.5.0"
+    "@comunica/utils-bindings-factory": "npm:^5.5.1"
+    rdf-stores: "npm:^2.10.3"
+  checksum: 10/c5eedcf7084cbc97d516fcd0a79a39aac0d2c22e92e08dba5e9bac7d62d39c0d1fb2f3e3b6282e68f38d32a427278c51deabd7419adbf34fa3427ab831e96e2a
+  languageName: node
+  linkType: hard
+
 "@comunica/actor-query-source-identify-hypermedia-none-lazy@npm:^0.8.0":
   version: 0.8.0
   resolution: "@comunica/actor-query-source-identify-hypermedia-none-lazy@npm:0.8.0"
@@ -3057,6 +3232,23 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@comunica/actor-query-source-identify-service-executor@npm:^5.0.0":
+  version: 5.5.1
+  resolution: "@comunica/actor-query-source-identify-service-executor@npm:5.5.1"
+  dependencies:
+    "@comunica/bus-query-source-identify": "npm:^5.5.1"
+    "@comunica/context-entries": "npm:^5.5.1"
+    "@comunica/core": "npm:^5.5.1"
+    "@comunica/types": "npm:^5.5.1"
+    "@comunica/utils-algebra": "npm:^5.5.0"
+    "@comunica/utils-metadata": "npm:^5.5.1"
+    "@comunica/utils-query-operation": "npm:^5.5.1"
+    "@rdfjs/types": "npm:*"
+    asynciterator: "npm:^3.10.0"
+  checksum: 10/5c01a7a529ece0a9ab89e2894ebc4b909e37a5c1a987c13a994dc6e999de175170fc0259fef6977b0a37e31a99ea48cd18e292f96c6fb514baaa37c80ebbe5d4
+  languageName: node
+  linkType: hard
+
 "@comunica/actor-rdf-join-entries-sort-cardinality@npm:^5.0.0":
   version: 5.5.1
   resolution: "@comunica/actor-rdf-join-entries-sort-cardinality@npm:5.5.1"
@@ -3112,6 +3304,21 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@comunica/actor-rdf-join-inner-merge@npm:^5.0.0":
+  version: 5.5.1
+  resolution: "@comunica/actor-rdf-join-inner-merge@npm:5.5.1"
+  dependencies:
+    "@comunica/bus-rdf-join": "npm:^5.5.1"
+    "@comunica/core": "npm:^5.5.1"
+    "@comunica/mediatortype-join-coefficients": "npm:^5.5.1"
+    "@comunica/types": "npm:^5.5.1"
+    "@comunica/utils-iterator": "npm:^5.5.1"
+    "@rdfjs/types": "npm:*"
+    asynciterator: "npm:^3.10.0"
+  checksum: 10/22ec31dad0d1db6a33358a00220aa796eb6af19159a14a7f354203116ee073d1ba1f8aeed3d4015d895d9d2683ad79b3f7ea1cbcca0fe398477a3dab977f42cc
+  languageName: node
+  linkType: hard
+
 "@comunica/actor-rdf-join-inner-multi-bind-source@npm:^5.0.0":
   version: 5.5.1
   resolution: "@comunica/actor-rdf-join-inner-multi-bind-source@npm:5.5.1"
@@ -3164,6 +3371,41 @@ __metadata:
     "@rdfjs/types": "npm:*"
     asynciterator: "npm:^3.10.0"
   checksum: 10/4ef7787b434dd4528e2cd4f4bd926255a2ab279a8f5de64c5392033bd1cb2d5d7066616b7958f0cc01982fde7dd23f257d4a14b09f393b98c333ecba5b6c4b94
+  languageName: node
+  linkType: hard
+
+"@comunica/actor-rdf-join-inner-multi-index-nested-loop@npm:^5.5.1":
+  version: 5.5.1
+  resolution: "@comunica/actor-rdf-join-inner-multi-index-nested-loop@npm:5.5.1"
+  dependencies:
+    "@comunica/bus-merge-bindings-context": "npm:^5.5.1"
+    "@comunica/bus-rdf-join": "npm:^5.5.1"
+    "@comunica/context-entries": "npm:^5.5.1"
+    "@comunica/core": "npm:^5.5.1"
+    "@comunica/mediatortype-join-coefficients": "npm:^5.5.1"
+    "@comunica/types": "npm:^5.5.1"
+    "@comunica/utils-algebra": "npm:^5.5.0"
+    "@comunica/utils-bindings-factory": "npm:^5.5.1"
+    "@comunica/utils-query-operation": "npm:^5.5.1"
+    asynciterator: "npm:^3.10.0"
+  checksum: 10/4def7016bb27cbb369a2a35f87edbe637042d4b652545f303ee6ddca9ff53fe3aa3508864c74259d7fadce8df8a2012d052a854aa73d068ddc0fea96dfa5a8a8
+  languageName: node
+  linkType: hard
+
+"@comunica/actor-rdf-join-inner-multi-merge@npm:^5.0.0":
+  version: 5.5.1
+  resolution: "@comunica/actor-rdf-join-inner-multi-merge@npm:5.5.1"
+  dependencies:
+    "@comunica/bus-rdf-join": "npm:^5.5.1"
+    "@comunica/context-entries": "npm:^5.5.1"
+    "@comunica/core": "npm:^5.5.1"
+    "@comunica/mediatortype-join-coefficients": "npm:^5.5.1"
+    "@comunica/types": "npm:^5.5.1"
+    "@comunica/utils-algebra": "npm:^5.5.0"
+    "@comunica/utils-iterator": "npm:^5.5.1"
+    "@rdfjs/types": "npm:*"
+    asynciterator: "npm:^3.10.0"
+  checksum: 10/1a0e35f171b525a8bade7a0ee493f52dfeb538f150ae010230495154ac6133a1f0896fd19bd6ef121507ef8f617f70ea8fa730cc16db770d9d42e400fe666e83
   languageName: node
   linkType: hard
 
@@ -3323,6 +3565,23 @@ __metadata:
     asynciterator: "npm:^3.10.0"
     rdf-string: "npm:^2.0.1"
   checksum: 10/d21d0af97a7e18e648c5d5294f0aa77a9fe870677ae97d3e8aba17fe8898a1447e16a09155c88f36e7a3245bfac886058f4fc35151a4bc98e2116b7fd7f4c367
+  languageName: node
+  linkType: hard
+
+"@comunica/actor-rdf-join-optional-index-nested-loop@npm:^5.0.0":
+  version: 5.5.1
+  resolution: "@comunica/actor-rdf-join-optional-index-nested-loop@npm:5.5.1"
+  dependencies:
+    "@comunica/actor-rdf-join-inner-multi-index-nested-loop": "npm:^5.5.1"
+    "@comunica/bus-merge-bindings-context": "npm:^5.5.1"
+    "@comunica/bus-rdf-join": "npm:^5.5.1"
+    "@comunica/context-entries": "npm:^5.5.1"
+    "@comunica/core": "npm:^5.5.1"
+    "@comunica/mediatortype-join-coefficients": "npm:^5.5.1"
+    "@comunica/utils-algebra": "npm:^5.5.0"
+    "@comunica/utils-bindings-factory": "npm:^5.5.1"
+    "@comunica/utils-query-operation": "npm:^5.5.1"
+  checksum: 10/f4176840a86295a22a0ab75921f4d5bdfdeef988ac643748ab6387f9f5c014919397f94a7e9012a721715c6a5a1aa6e07033824553dd75af100d8079256ee6fa
   languageName: node
   linkType: hard
 
@@ -3509,6 +3768,16 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@comunica/actor-rdf-metadata-extract-query-accepted@npm:^5.0.0":
+  version: 5.5.1
+  resolution: "@comunica/actor-rdf-metadata-extract-query-accepted@npm:5.5.1"
+  dependencies:
+    "@comunica/bus-rdf-metadata-extract": "npm:^5.5.1"
+    "@comunica/core": "npm:^5.5.1"
+  checksum: 10/f34327129742c9b13d843a4f78a666b925fe32360f8d4b2ea6d66045ef7b58d3be635363f28768f18e010f0fc5db866e366e4e6c0ccac8aa22ad7b888ed2101f
+  languageName: node
+  linkType: hard
+
 "@comunica/actor-rdf-metadata-extract-request-time@npm:^5.0.0":
   version: 5.5.1
   resolution: "@comunica/actor-rdf-metadata-extract-request-time@npm:5.5.1"
@@ -3516,6 +3785,16 @@ __metadata:
     "@comunica/bus-rdf-metadata-extract": "npm:^5.5.1"
     "@comunica/core": "npm:^5.5.1"
   checksum: 10/740468a78530a81fc17374969abd5870b2df4bd55d208de87d4b91837e5790c8e07529959c6ba897ff7dada96d671290fbcaa9e4a63b1ba9842f0c2f916985b4
+  languageName: node
+  linkType: hard
+
+"@comunica/actor-rdf-metadata-extract-server-software@npm:^5.0.0":
+  version: 5.5.1
+  resolution: "@comunica/actor-rdf-metadata-extract-server-software@npm:5.5.1"
+  dependencies:
+    "@comunica/bus-rdf-metadata-extract": "npm:^5.5.1"
+    "@comunica/core": "npm:^5.5.1"
+  checksum: 10/f1cdb359cd94c02f4ea7b00ab5af9800cb3e16357330ed86d7e1c7581d7778db7cceb3a02fa6f4184bb04c3a33bc55130782a64c9e62d71cfd39988391961aea
   languageName: node
   linkType: hard
 
@@ -3874,6 +4153,19 @@ __metadata:
     "@comunica/utils-expression-evaluator": "npm:^5.5.1"
     "@rdfjs/types": "npm:*"
   checksum: 10/e3130dec99984389c06b8351c9a015518aca7a057befac6fcb85a1ab40f4cbd7ec1784d2cad54cea7879043aee0a0becdc4b2bb047a7026aedf37c60c82b0912
+  languageName: node
+  linkType: hard
+
+"@comunica/actor-warmup-queries-sampled@npm:^5.0.0":
+  version: 5.5.1
+  resolution: "@comunica/actor-warmup-queries-sampled@npm:5.5.1"
+  dependencies:
+    "@comunica/bus-warmup": "npm:^5.5.1"
+    "@comunica/context-entries": "npm:^5.5.1"
+    "@comunica/core": "npm:^5.5.1"
+    "@comunica/types": "npm:^5.5.1"
+    "@rdfjs/types": "npm:*"
+  checksum: 10/0bd33de28ce9eef4e43e59ad1613e760f15aa6621b030e67676aea03e3c291b3c67075fb1fb5c5b8b569454bb02106bcdbead13bbddb8b5a4210d8dd93257685
   languageName: node
   linkType: hard
 
@@ -4821,12 +5113,31 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@comunica/query-sparql-prototype@workspace:engines/query-sparql-prototype"
   dependencies:
+    "@comunica/actor-bindings-aggregator-factory-extensions": "npm:^5.0.0"
     "@comunica/actor-context-preprocess-prototype": "npm:^0.0.0"
     "@comunica/actor-http-delay": "npm:^0.0.0"
+    "@comunica/actor-http-retry-body": "npm:^5.0.0"
+    "@comunica/actor-optimize-query-operation-annotate-union-order": "npm:^5.0.0"
+    "@comunica/actor-optimize-query-operation-distinct-terms-pushdown": "npm:^5.0.0"
+    "@comunica/actor-optimize-query-operation-group-file-sources": "npm:^5.0.0"
+    "@comunica/actor-optimize-query-operation-path-to-patterns": "npm:^5.0.0"
+    "@comunica/actor-optimize-query-operation-set-sources-from-dataset": "npm:^5.0.0"
+    "@comunica/actor-optimize-query-operation-sort-limit-pushdown": "npm:^5.0.0"
+    "@comunica/actor-query-operation-nodes": "npm:^5.0.0"
+    "@comunica/actor-query-operation-service": "npm:^5.0.0"
+    "@comunica/actor-query-operation-union-ordered": "npm:^5.0.0"
+    "@comunica/actor-query-source-identify-compositefile": "npm:^5.0.0"
+    "@comunica/actor-query-source-identify-service-executor": "npm:^5.0.0"
+    "@comunica/actor-rdf-join-inner-merge": "npm:^5.0.0"
+    "@comunica/actor-rdf-join-inner-multi-merge": "npm:^5.0.0"
+    "@comunica/actor-rdf-join-optional-index-nested-loop": "npm:^5.0.0"
     "@comunica/actor-rdf-metadata-accumulate-cardinality-void": "npm:^0.0.0"
     "@comunica/actor-rdf-metadata-extract-link-filter-bloom": "npm:^0.0.0"
     "@comunica/actor-rdf-metadata-extract-link-filter-void": "npm:^0.0.0"
+    "@comunica/actor-rdf-metadata-extract-query-accepted": "npm:^5.0.0"
+    "@comunica/actor-rdf-metadata-extract-server-software": "npm:^5.0.0"
     "@comunica/actor-rdf-resolve-hypermedia-links-queue-wrapper-filter": "npm:^0.8.0"
+    "@comunica/actor-warmup-queries-sampled": "npm:^5.0.0"
     "@comunica/config-query-sparql-prototype": "npm:^0.0.0"
     "@comunica/query-sparql-link-traversal-solid": "npm:^0.8.0"
     "@comunica/runner": "npm:^5.0.0"

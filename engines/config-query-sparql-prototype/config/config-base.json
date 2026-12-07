@@ -1,7 +1,11 @@
 {
-  "comment": "This is the base config, which matches the default link traversal Solid one",
+  "comment": "Adaptation of the default config for link traversal via overrides",
   "@context": [
-    "https://linkedsoftwaredependencies.org/bundles/npm/@comunica/config-query-sparql-link-traversal/^0.0.0/components/context.jsonld"
+    "https://linkedsoftwaredependencies.org/bundles/npm/@comunica/config-query-sparql/^5.0.0/components/context.jsonld",
+    "https://linkedsoftwaredependencies.org/bundles/npm/@comunica/config-query-sparql-prototype/^0.0.0/components/context.jsonld"
   ],
-  "import": ["ccqslt:config/config-solid-default.json"]
+  "import": [
+    "ccqs:config/config-default-v5-4-1.json",
+    "ccqsp:config/overrides/http-remove-wayback.json"
+  ]
 }

@@ -1,4 +1,5 @@
 {
+  "comment": "Override SPARQL query sources to try local estimates first, to reduce HTTP request counts",
   "@context": [
     "https://linkedsoftwaredependencies.org/bundles/npm/@comunica/runner/^5.0.0/components/context.jsonld",
     "https://linkedsoftwaredependencies.org/bundles/npm/@comunica/actor-query-source-identify-hypermedia-sparql/^5.0.0/components/context.jsonld"
