@@ -1882,22 +1882,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@comunica/actor-optimize-query-operation-distinct-terms-pushdown@npm:^5.0.0":
-  version: 5.5.1
-  resolution: "@comunica/actor-optimize-query-operation-distinct-terms-pushdown@npm:5.5.1"
-  dependencies:
-    "@comunica/bus-optimize-query-operation": "npm:^5.5.1"
-    "@comunica/context-entries": "npm:^5.5.1"
-    "@comunica/core": "npm:^5.5.1"
-    "@comunica/types": "npm:^5.5.1"
-    "@comunica/utils-algebra": "npm:^5.5.0"
-    "@comunica/utils-query-operation": "npm:^5.5.1"
-    "@rdfjs/types": "npm:*"
-    rdf-terms: "npm:^2.0.0"
-  checksum: 10/8391f689f6f961377aa1cbd8730ec6784f270f0ac5329e1c7db54c0ac9ad3e75df77c96e0b4bc97b2019cde78649fd7745622c7840f6d3073dc7095b8c0e4dab
-  languageName: node
-  linkType: hard
-
 "@comunica/actor-optimize-query-operation-filter-pushdown@npm:^5.0.0":
   version: 5.5.1
   resolution: "@comunica/actor-optimize-query-operation-filter-pushdown@npm:5.5.1"
@@ -1911,18 +1895,6 @@ __metadata:
     "@rdfjs/types": "npm:*"
     rdf-terms: "npm:^2.0.0"
   checksum: 10/f90698d35b6129bb636e5c7b985b8b9388459c2d6dd4b182fe22b353a06bf856713d7e4449b3d5c25d40dc2307120f9fb507f2c096a8f973ba8989aa1457b55f
-  languageName: node
-  linkType: hard
-
-"@comunica/actor-optimize-query-operation-group-file-sources@npm:^5.0.0":
-  version: 5.5.1
-  resolution: "@comunica/actor-optimize-query-operation-group-file-sources@npm:5.5.1"
-  dependencies:
-    "@comunica/bus-optimize-query-operation": "npm:^5.5.1"
-    "@comunica/bus-query-source-identify": "npm:^5.5.1"
-    "@comunica/context-entries": "npm:^5.5.1"
-    "@comunica/core": "npm:^5.5.1"
-  checksum: 10/ae87267542ec1fdfc1999d94913b46e1621af3b4e64759c36d71a0ae6fb59057016ffbee5556568e0f8b3ff60ae7af2d89a255de90b962b81373cb07ed89d6ba
   languageName: node
   linkType: hard
 
@@ -2276,20 +2248,6 @@ __metadata:
     "@comunica/utils-algebra": "npm:^5.5.0"
     "@comunica/utils-query-operation": "npm:^5.5.1"
   checksum: 10/e103335fa6dd26a0b2facb0afaa3e984ca76a23c93fc1b935a28adb077de9da40e933333fc41716709b211e1910e196343527ccdd9fe03d2e26e1ed8bb4ff022
-  languageName: node
-  linkType: hard
-
-"@comunica/actor-query-operation-nodes@npm:^5.0.0":
-  version: 5.5.1
-  resolution: "@comunica/actor-query-operation-nodes@npm:5.5.1"
-  dependencies:
-    "@comunica/bus-query-operation": "npm:^5.5.1"
-    "@comunica/context-entries": "npm:^5.5.1"
-    "@comunica/core": "npm:^5.5.1"
-    "@comunica/types": "npm:^5.5.1"
-    "@comunica/utils-algebra": "npm:^5.5.0"
-    "@comunica/utils-query-operation": "npm:^5.5.1"
-  checksum: 10/5ff72cc93323c4638c3ec4d236cf43a59eb753e9502dcfc9960e3b817e700e6afe58190037ca1a8b8eb15d11ca1daa9b0f4c9ffae4f38d7ecf7ff9476f2b06c7
   languageName: node
   linkType: hard
 
@@ -3274,7 +3232,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@comunica/actor-rdf-join-inner-restart@npm:^0.0.0, @comunica/actor-rdf-join-inner-restart@workspace:packages/actor-rdf-join-inner-restart":
+"@comunica/actor-rdf-join-inner-restart@workspace:packages/actor-rdf-join-inner-restart":
   version: 0.0.0-use.local
   resolution: "@comunica/actor-rdf-join-inner-restart@workspace:packages/actor-rdf-join-inner-restart"
   dependencies:
@@ -4865,17 +4823,9 @@ __metadata:
   dependencies:
     "@comunica/actor-context-preprocess-prototype": "npm:^0.0.0"
     "@comunica/actor-http-delay": "npm:^0.0.0"
-    "@comunica/actor-http-limit-rate": "npm:^5.0.0"
-    "@comunica/actor-init-query": "npm:^5.0.0"
-    "@comunica/actor-optimize-query-operation-distinct-terms-pushdown": "npm:^5.0.0"
-    "@comunica/actor-optimize-query-operation-group-file-sources": "npm:^5.0.0"
-    "@comunica/actor-query-operation-nodes": "npm:^5.0.0"
-    "@comunica/actor-rdf-join-entries-sort-selectivity": "npm:^5.0.0"
-    "@comunica/actor-rdf-join-inner-restart": "npm:^0.0.0"
     "@comunica/actor-rdf-metadata-accumulate-cardinality-void": "npm:^0.0.0"
     "@comunica/actor-rdf-metadata-extract-link-filter-bloom": "npm:^0.0.0"
     "@comunica/actor-rdf-metadata-extract-link-filter-void": "npm:^0.0.0"
-    "@comunica/actor-rdf-metadata-extract-void": "npm:^5.0.0"
     "@comunica/actor-rdf-resolve-hypermedia-links-queue-wrapper-filter": "npm:^0.8.0"
     "@comunica/config-query-sparql-prototype": "npm:^0.0.0"
     "@comunica/query-sparql-link-traversal-solid": "npm:^0.8.0"
