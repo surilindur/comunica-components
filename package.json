@@ -19,7 +19,7 @@
     "lint": "oxlint",
     "test": "jest",
     "test:spec": "yarn workspace @comunica/query-sparql-prototype run spec",
-    "test:system": "yarn workspace @comunica/query-sparql-prototype run integration"
+    "test:integration": "yarn workspace @comunica/query-sparql-prototype run integration"
   },
   "devDependencies": {
     "@comunica/utils-jest": "^5.0.0",
