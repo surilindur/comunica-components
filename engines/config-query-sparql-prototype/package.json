@@ -5,8 +5,8 @@
   "license": "MIT",
   "main": "lib/index.js",
   "types": "lib/index",
-  "lsd:module": true,
   "dependencies": {
     "@comunica/config-query-sparql-link-traversal": "^0.8.0"
-  }
+  },
+  "lsd:module": true
 }

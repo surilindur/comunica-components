@@ -1,25 +1,25 @@
-import type { MediatorHashBindings } from '@comunica/bus-hash-bindings';
+import type { MediatorHashBindings } from "@comunica/bus-hash-bindings";
 import type {
   IActionRdfJoin,
   IActorRdfJoinArgs,
   IActorRdfJoinOutputInner,
   IActorRdfJoinTestSideData,
   MediatorRdfJoin,
-} from '@comunica/bus-rdf-join';
-import { ActorRdfJoin } from '@comunica/bus-rdf-join';
-import type { MediatorRdfJoinEntriesSort } from '@comunica/bus-rdf-join-entries-sort';
-import { KeysRdfJoin } from '@comunica/context-entries-link-traversal';
-import { ActionContextKey, failTest, passTestWithSideData } from '@comunica/core';
-import type { TestResult } from '@comunica/core';
-import type { IMediatorTypeJoinCoefficients } from '@comunica/mediatortype-join-coefficients';
+} from "@comunica/bus-rdf-join";
+import { ActorRdfJoin } from "@comunica/bus-rdf-join";
+import type { MediatorRdfJoinEntriesSort } from "@comunica/bus-rdf-join-entries-sort";
+import { KeysRdfJoin } from "@comunica/context-entries-link-traversal";
+import { ActionContextKey, failTest, passTestWithSideData } from "@comunica/core";
+import type { TestResult } from "@comunica/core";
+import type { IMediatorTypeJoinCoefficients } from "@comunica/mediatortype-join-coefficients";
 import type {
   IActionContext,
   IQueryOperationResultBindings,
   IJoinEntry,
   IJoinEntryWithMetadata,
   BindingsStream,
-} from '@comunica/types';
-import { BindingsStreamRestart } from './BindingsStreamRestart';
+} from "@comunica/types";
+import { BindingsStreamRestart } from "./BindingsStreamRestart";
 
 /**
  * Comunica inner join actor for restarting a join operation, and thus all operations under it in the algebra tree.
@@ -34,11 +34,11 @@ export abstract class ActorRdfJoinInnerRestartBase extends ActorRdfJoin {
   protected readonly mediatorJoinEntriesSort: MediatorRdfJoinEntriesSort;
 
   public static readonly keyWrapped = new ActionContextKey<boolean>(
-    '@comunica/actor-rdf-join-inner-restart:wrapped',
+    "@comunica/actor-rdf-join-inner-restart:wrapped",
   );
 
   public constructor(args: IActorRdfJoinInnerRestartArgs) {
-    super(args, { logicalType: 'inner', physicalName: 'restart', canHandleUndefs: true });
+    super(args, { logicalType: "inner", physicalName: "restart", canHandleUndefs: true });
     this.mediatorHashBindings = args.mediatorHashBindings;
     this.mediatorJoin = args.mediatorJoin;
     this.mediatorJoinEntriesSort = args.mediatorJoinEntriesSort;
@@ -69,12 +69,15 @@ export abstract class ActorRdfJoinInnerRestartBase extends ActorRdfJoin {
     _action: IActionRdfJoin,
     sideData: IActorRdfJoinTestSideData,
   ): Promise<TestResult<IMediatorTypeJoinCoefficients, IActorRdfJoinTestSideData>> {
-    return passTestWithSideData({
-      blockingItems: 0,
-      iterations: 0,
-      persistedItems: 0,
-      requestTime: 0,
-    }, { ...sideData });
+    return passTestWithSideData(
+      {
+        blockingItems: 0,
+        iterations: 0,
+        persistedItems: 0,
+        requestTime: 0,
+      },
+      { ...sideData },
+    );
   }
 
   public async getOutput(action: IActionRdfJoin): Promise<IActorRdfJoinOutputInner> {
@@ -98,23 +101,29 @@ export abstract class ActorRdfJoinInnerRestartBase extends ActorRdfJoin {
       initialJoinOutput.bindingsStream,
       { autoStart: false, maxBufferSize: 0 },
       // The restart stream will destroy the original inputs when it gets destroyed
-      action.entries.map(e => e.output.bindingsStream),
+      action.entries.map((e) => e.output.bindingsStream),
       // Helper function to get the next output stream after restart
-      async() => (await this.executeJoin(action, context)).bindingsStream,
+      async () => (await this.executeJoin(action, context)).bindingsStream,
       hashFunction,
     );
 
     // Helper function to attempt a join restart, by checking the would-be order against the currently executing one.
     // The joinRestartPending flag exists to avoid race conditions if multiple restart checks are made too fast.
-    const attemptJoinPlanRestart = async(): Promise<void> => {
+    const attemptJoinPlanRestart = async (): Promise<void> => {
       if (joinRestartCount < this.restartLimit && !bindingsStreamRestart.done) {
         const updatedJoinOrder = await this.sortJoinEntries(action.entries, context);
         if (updatedJoinOrder.some((e, i) => joinOrder[i].operation !== e.operation)) {
           joinRestartCount++;
-          this.logWarn(context, 'Swapping join order', () => ({
+          this.logWarn(context, "Swapping join order", () => ({
             producedBindings: bindingsStreamRestart.totalBindingsProduced,
-            currentOrder: joinOrder.map(e => `${e.operation.type}:${e.metadata.cardinality.type === 'estimate' ? '~' : ''}${e.metadata.cardinality.value}`),
-            updatedOrder: updatedJoinOrder.map(e => `${e.operation.type}:${e.metadata.cardinality.type === 'estimate' ? '~' : ''}${e.metadata.cardinality.value}`),
+            currentOrder: joinOrder.map(
+              (e) =>
+                `${e.operation.type}:${e.metadata.cardinality.type === "estimate" ? "~" : ""}${e.metadata.cardinality.value}`,
+            ),
+            updatedOrder: updatedJoinOrder.map(
+              (e) =>
+                `${e.operation.type}:${e.metadata.cardinality.type === "estimate" ? "~" : ""}${e.metadata.cardinality.value}`,
+            ),
             joinRestartCount,
             joinRestartLimit: this.restartLimit,
           }));
@@ -127,7 +136,13 @@ export abstract class ActorRdfJoinInnerRestartBase extends ActorRdfJoin {
     // Register triggers for restart attempts
     await this.registerRestartTriggers(joinOrder, bindingsStreamRestart, attemptJoinPlanRestart);
 
-    return { result: { type: 'bindings', bindingsStream: bindingsStreamRestart, metadata: initialJoinOutput.metadata }};
+    return {
+      result: {
+        type: "bindings",
+        bindingsStream: bindingsStreamRestart,
+        metadata: initialJoinOutput.metadata,
+      },
+    };
   }
 
   /**
@@ -148,7 +163,10 @@ export abstract class ActorRdfJoinInnerRestartBase extends ActorRdfJoin {
    * @param context The current operation context.
    * @returns Sorted version of entries list, with metadata attached.
    */
-  public async sortJoinEntries(entries: IJoinEntry[], context: IActionContext): Promise<IJoinEntryWithMetadata[]> {
+  public async sortJoinEntries(
+    entries: IJoinEntry[],
+    context: IActionContext,
+  ): Promise<IJoinEntryWithMetadata[]> {
     const entriesWithMetadata: IJoinEntryWithMetadata[] = [];
     for (const entry of entries) {
       entriesWithMetadata.push({ ...entry, metadata: await entry.output.metadata() });
@@ -166,10 +184,13 @@ export abstract class ActorRdfJoinInnerRestartBase extends ActorRdfJoin {
    * @param context The join context.
    * @returns The join output, using cloned input streams to enable input stream re-use.
    */
-  public async executeJoin(action: IActionRdfJoin, context: IActionContext): Promise<IQueryOperationResultBindings> {
+  public async executeJoin(
+    action: IActionRdfJoin,
+    context: IActionContext,
+  ): Promise<IQueryOperationResultBindings> {
     return this.mediatorJoin.mediate({
       type: action.type,
-      entries: action.entries.map(entry => ({
+      entries: action.entries.map((entry) => ({
         operation: entry.operation,
         output: {
           ...entry.output,

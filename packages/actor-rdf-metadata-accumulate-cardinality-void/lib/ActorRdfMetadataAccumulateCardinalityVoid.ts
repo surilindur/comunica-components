@@ -1,16 +1,20 @@
-import type { ActorHttpInvalidateListenable } from '@comunica/bus-http-invalidate';
-import { ActorRdfMetadataAccumulate } from '@comunica/bus-rdf-metadata-accumulate';
+import type { ActorHttpInvalidateListenable } from "@comunica/bus-http-invalidate";
+import { ActorRdfMetadataAccumulate } from "@comunica/bus-rdf-metadata-accumulate";
 import type {
   IActionRdfMetadataAccumulate,
   IActorRdfMetadataAccumulateOutput,
   IActorRdfMetadataAccumulateArgs,
-} from '@comunica/bus-rdf-metadata-accumulate';
-import { KeysInitQuery, KeysQueryOperation, KeysQuerySourceIdentify } from '@comunica/context-entries';
-import { failTest, passTestVoid } from '@comunica/core';
-import type { IActorTest, TestResult } from '@comunica/core';
-import type { ComunicaDataFactory, IDataset, QueryResultCardinality } from '@comunica/types';
-import { Algebra } from '@comunica/utils-algebra';
-import { estimateCardinality } from '@comunica/utils-query-operation';
+} from "@comunica/bus-rdf-metadata-accumulate";
+import {
+  KeysInitQuery,
+  KeysQueryOperation,
+  KeysQuerySourceIdentify,
+} from "@comunica/context-entries";
+import { failTest, passTestVoid } from "@comunica/core";
+import type { IActorTest, TestResult } from "@comunica/core";
+import type { ComunicaDataFactory, IDataset, QueryResultCardinality } from "@comunica/types";
+import { Algebra } from "@comunica/utils-algebra";
+import { estimateCardinality } from "@comunica/utils-query-operation";
 
 /**
  * A comunica Predicate Count RDF Metadata Accumulate Actor.
@@ -33,17 +37,19 @@ export class ActorRdfMetadataAccumulateCardinalityVoid extends ActorRdfMetadataA
     return passTestVoid();
   }
 
-  public async run(action: IActionRdfMetadataAccumulate): Promise<IActorRdfMetadataAccumulateOutput> {
+  public async run(
+    action: IActionRdfMetadataAccumulate,
+  ): Promise<IActorRdfMetadataAccumulateOutput> {
     const metadata: Record<string, any> = {};
-    if (action.mode === 'append') {
+    if (action.mode === "append") {
       // Accumulate the datasets if available
       if (action.accumulatedMetadata.datasets) {
-        for (const dataset of (<IDataset[]> action.accumulatedMetadata.datasets)) {
+        for (const dataset of <IDataset[]>action.accumulatedMetadata.datasets) {
           this.datasetCache.set(dataset.uri, dataset);
         }
       }
       if (action.appendingMetadata.datasets) {
-        for (const dataset of (<IDataset[]> action.appendingMetadata.datasets)) {
+        for (const dataset of <IDataset[]>action.appendingMetadata.datasets) {
           this.datasetCache.set(dataset.uri, dataset);
         }
       }
@@ -55,11 +61,13 @@ export class ActorRdfMetadataAccumulateCardinalityVoid extends ActorRdfMetadataA
       // Thus, the datasets (VoID description metadata) are cached, so they are available when the operation appears.
       const operation = action.context.get(KeysQueryOperation.operation);
       const dataFactory = action.context.get(KeysInitQuery.dataFactory);
-      const querySources = [ ...action.context.get(KeysQuerySourceIdentify.sourceIds)?.keys() ?? [] ];
+      const querySources = [
+        ...(action.context.get(KeysQuerySourceIdentify.sourceIds)?.keys() ?? []),
+      ];
       if (operation && dataFactory && querySources.length > 0) {
         const applicableDatasets: IDataset[] = [];
-        for (const [ uri, dataset ] of this.datasetCache) {
-          if (querySources.some(s => typeof s === 'string' && s.startsWith(uri))) {
+        for (const [uri, dataset] of this.datasetCache) {
+          if (querySources.some((s) => typeof s === "string" && s.startsWith(uri))) {
             applicableDatasets.push(dataset);
           }
         }
@@ -86,8 +94,8 @@ export class ActorRdfMetadataAccumulateCardinalityVoid extends ActorRdfMetadataA
 
     if (this.predicateBasedEstimation) {
       if (operation.type === Algebra.Types.PATTERN) {
-        (<Algebra.Pattern>operation).subject = dataFactory.variable('s');
-        (<Algebra.Pattern>operation).object = dataFactory.variable('o');
+        (<Algebra.Pattern>operation).subject = dataFactory.variable("s");
+        (<Algebra.Pattern>operation).object = dataFactory.variable("o");
       } else {
         return undefined;
       }
@@ -99,7 +107,7 @@ export class ActorRdfMetadataAccumulateCardinalityVoid extends ActorRdfMetadataA
       const datasetCardinality = await estimateCardinality(operationToEstimate, dataset);
       if (cardinality) {
         cardinality.value += datasetCardinality.value;
-        cardinality.type = 'estimate';
+        cardinality.type = "estimate";
         delete cardinality.dataset;
       } else {
         cardinality = datasetCardinality;

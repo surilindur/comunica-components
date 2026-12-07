@@ -1,14 +1,14 @@
-import type { Config } from '@jest/types';
+import type { Config } from "@jest/types";
 
-const moduleFileExtensions: string[] = [ 'ts', 'js' ];
+const moduleFileExtensions: string[] = ["ts", "js"];
 
 const transform: Record<string, Config.TransformerConfig> = {
-  '\\.ts$': [ 'ts-jest', {}],
+  "\\.ts$": ["ts-jest", {}],
 };
 
 const config: Config.InitialOptions = {
   collectCoverage: true,
-  coverageProvider: 'babel',
+  coverageProvider: "babel",
   coverageThreshold: {
     global: {
       branches: 100,
@@ -19,32 +19,20 @@ const config: Config.InitialOptions = {
   },
   projects: [
     {
-      displayName: 'engines',
+      displayName: "engines",
       moduleFileExtensions,
-      testEnvironment: 'node',
-      testMatch: [
-        '<rootDir>/engines/*/test/**/*-test.ts',
-      ],
+      testEnvironment: "node",
+      testMatch: ["<rootDir>/engines/*/test/**/*-test.ts"],
       transform,
-      coveragePathIgnorePatterns: [
-        '<rootDir>/packages/',
-        'engine-default',
-        'node_modules',
-      ],
+      coveragePathIgnorePatterns: ["<rootDir>/packages/", "engine-default", "node_modules"],
     },
     {
-      displayName: 'packages',
+      displayName: "packages",
       moduleFileExtensions,
-      testEnvironment: 'node',
-      testMatch: [
-        '<rootDir>/packages/*/test/**/*-test.ts',
-      ],
+      testEnvironment: "node",
+      testMatch: ["<rootDir>/packages/*/test/**/*-test.ts"],
       transform,
-      coveragePathIgnorePatterns: [
-        '<rootDir>/engines/',
-        'node_modules',
-        'vocabularies',
-      ],
+      coveragePathIgnorePatterns: ["<rootDir>/engines/", "node_modules", "vocabularies"],
     },
   ],
   resetMocks: true,

@@ -1,1 +1,1 @@
-export * from './ActorRdfMetadataExtractLinkFilterVoid';
+export * from "./ActorRdfMetadataExtractLinkFilterVoid";

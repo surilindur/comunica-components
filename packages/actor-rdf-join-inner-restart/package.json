@@ -5,7 +5,6 @@
   "license": "MIT",
   "main": "lib/index.js",
   "types": "lib/index",
-  "lsd:module": true,
   "dependencies": {
     "@comunica/bus-hash-bindings": "^5.0.0",
     "@comunica/bus-query-operation": "^5.0.0",
@@ -17,5 +16,6 @@
     "@comunica/types": "^5.0.0",
     "@comunica/utils-algebra": "^5.0.0",
     "asynciterator": "^3.0.0"
-  }
+  },
+  "lsd:module": true
 }

@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://linkedsoftwaredependencies.org/bundles/npm/@comunica/runner/^5.0.0/components/context.jsonld",
+    "https://linkedsoftwaredependencies.org/bundles/npm/@comunica/actor-rdf-join-inner-multi-empty/^5.0.0/components/context.jsonld"
+  ],
+  "@graph": [
+    {
+      "@id": "urn:comunica:default:rdf-join/actors#inner-multi-empty-removal",
+      "@type": "Override",
+      "overrideInstance": {
+        "@id": "urn:comunica:default:Runner"
+      },
+      "overrideSteps": [
+        {
+          "@type": "OverrideListRemove",
+          "overrideParameter": { "@id": "Runner:_actors" },
+          "overrideTarget": { "@id": "urn:comunica:default:rdf-join/actors#inner-multi-empty" }
+        },
+        {
+          "@type": "OverrideListRemove",
+          "overrideParameter": { "@id": "Runner:_actors" },
+          "overrideTarget": { "@id": "urn:comunica:default:rdf-join/actors#inner-hash-def" }
+        },
+        {
+          "@type": "OverrideListRemove",
+          "overrideParameter": { "@id": "Runner:_actors" },
+          "overrideTarget": { "@id": "urn:comunica:default:rdf-join/actors#inner-hash-undef" }
+        }
+      ]
+    }
+  ]
+}

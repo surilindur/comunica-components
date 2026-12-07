@@ -3,12 +3,11 @@
   "version": "0.0.0",
   "private": true,
   "description": "Comunica metadata accumulate actor for cardinalities based on VoID descriptions",
-  "author": "surilindur",
   "license": "MIT",
+  "author": "surilindur",
   "repository": "https://github.com/surilindur/comunica-components",
   "main": "lib/index.js",
   "types": "lib/index",
-  "lsd:module": true,
   "dependencies": {
     "@comunica/bus-rdf-metadata-accumulate": "^5.0.0",
     "@comunica/context-entries": "^5.0.0",
@@ -16,5 +15,6 @@
     "@comunica/types": "^5.0.0",
     "@comunica/utils-algebra": "^5.0.0",
     "@comunica/utils-query-operation": "^5.0.0"
-  }
+  },
+  "lsd:module": true
 }

@@ -2,13 +2,13 @@ import type {
   IActionRdfMetadataExtract,
   IActorRdfMetadataExtractArgs,
   IActorRdfMetadataExtractOutput,
-} from '@comunica/bus-rdf-metadata-extract';
-import { ActorRdfMetadataExtract } from '@comunica/bus-rdf-metadata-extract';
-import { KeysRdfResolveHypermediaLinks } from '@comunica/context-entries-link-traversal';
-import type { IActorTest, TestResult } from '@comunica/core';
-import { failTest, passTestVoid } from '@comunica/core';
-import type * as RDF from '@rdfjs/types';
-import { rdf_void } from './vocabularies';
+} from "@comunica/bus-rdf-metadata-extract";
+import { ActorRdfMetadataExtract } from "@comunica/bus-rdf-metadata-extract";
+import { KeysRdfResolveHypermediaLinks } from "@comunica/context-entries-link-traversal";
+import type { IActorTest, TestResult } from "@comunica/core";
+import { failTest, passTestVoid } from "@comunica/core";
+import type * as RDF from "@rdfjs/types";
+import { rdf_void } from "./vocabularies";
 
 export class ActorRdfMetadataExtractLinkFilterVoid extends ActorRdfMetadataExtract {
   public constructor(args: IActorRdfMetadataExtractArgs) {
@@ -29,32 +29,32 @@ export class ActorRdfMetadataExtractLinkFilterVoid extends ActorRdfMetadataExtra
       const datasetsWithEndpoints = new Set<string>();
 
       action.metadata
-        .on('error', reject)
-        .on('data', (quad: RDF.Quad) => {
+        .on("error", reject)
+        .on("data", (quad: RDF.Quad) => {
           switch (quad.predicate.value) {
             case rdf_void.sparqlEndpoint:
               datasetsWithEndpoints.add(quad.subject.value);
               break;
             case rdf_void.uriRegexPattern:
-              uriRegexPatterns[quad.subject.value] = new RegExp(quad.object.value, 'u');
+              uriRegexPatterns[quad.subject.value] = new RegExp(quad.object.value, "u");
               break;
             case rdf_void.uriSpace:
               uriSpaces[quad.subject.value] = quad.object.value;
               break;
           }
         })
-        .on('end', () => {
+        .on("end", () => {
           const filters = action.context.getSafe(KeysRdfResolveHypermediaLinks.linkFilters);
 
           for (const dataset of datasetsWithEndpoints) {
             if (uriSpaces[dataset]) {
-              filters.push(link => !link.url.startsWith(uriSpaces[dataset]));
+              filters.push((link) => !link.url.startsWith(uriSpaces[dataset]));
             } else if (uriRegexPatterns[dataset]) {
-              filters.push(link => !uriRegexPatterns[dataset].test(link.url));
+              filters.push((link) => !uriRegexPatterns[dataset].test(link.url));
             }
           }
 
-          resolve({ metadata: {}});
+          resolve({ metadata: {} });
         });
     });
   }

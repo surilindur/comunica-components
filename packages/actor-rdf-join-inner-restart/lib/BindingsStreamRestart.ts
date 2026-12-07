@@ -1,7 +1,7 @@
-import type { HashFunction } from '@comunica/bus-hash-bindings';
-import type { Bindings, BindingsStream } from '@comunica/types';
-import type { TransformIteratorOptions } from 'asynciterator';
-import { TransformIterator } from 'asynciterator';
+import type { HashFunction } from "@comunica/bus-hash-bindings";
+import type { Bindings, BindingsStream } from "@comunica/types";
+import type { TransformIteratorOptions } from "asynciterator";
+import { TransformIterator } from "asynciterator";
 
 /**
  * An iterator that can be instructed to pull a new source at will,
@@ -55,7 +55,7 @@ export class BindingsStreamRestart extends TransformIterator<Bindings> implement
   }
 
   protected override _push(item: Bindings): void {
-    const bindingsHash = this.hashBindings(item, [ ...item.keys() ]);
+    const bindingsHash = this.hashBindings(item, [...item.keys()]);
     const identicalFromPreviousSources = this.bindingsFromPreviousSources.get(bindingsHash) ?? 0;
     const identicalFromCurrentSource = this.bindingsFromCurrentSource.get(bindingsHash) ?? 0;
     if (identicalFromCurrentSource < identicalFromPreviousSources) {

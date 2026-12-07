@@ -1,7 +1,5 @@
 {
   "source": "lib",
-  "ignorePackagePaths": [
-    "engines/query-sparql"
-  ],
+  "ignorePackagePaths": ["engines/query-sparql"],
   "ignoreComponents": []
 }

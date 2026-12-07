@@ -9,8 +9,12 @@
     {
       "@id": "urn:comunica:default:rdf-resolve-hypermedia-links-queue/actors#wrapper-filter",
       "@type": "ActorRdfResolveHypermediaLinksQueueWrapperFilter",
-      "beforeActors": { "@id": "urn:comunica:default:rdf-resolve-hypermedia-links-queue/actors#fifo" },
-      "mediatorRdfResolveHypermediaLinksQueue": { "@id": "urn:comunica:default:rdf-resolve-hypermedia-links-queue/mediators#main" }
+      "beforeActors": {
+        "@id": "urn:comunica:default:rdf-resolve-hypermedia-links-queue/actors#fifo"
+      },
+      "mediatorRdfResolveHypermediaLinksQueue": {
+        "@id": "urn:comunica:default:rdf-resolve-hypermedia-links-queue/mediators#main"
+      }
     }
   ]
 }

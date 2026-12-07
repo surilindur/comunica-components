@@ -1,10 +1,10 @@
-import type { IActionRdfJoin, IActorRdfJoinTestSideData } from '@comunica/bus-rdf-join';
-import type { TestResult } from '@comunica/core';
-import { failTest } from '@comunica/core';
-import type { IMediatorTypeJoinCoefficients } from '@comunica/mediatortype-join-coefficients';
-import type { BindingsStream, IJoinEntryWithMetadata } from '@comunica/types';
-import type { IActorRdfJoinInnerRestartArgs } from './ActorRdfJoinInnerRestartBase';
-import { ActorRdfJoinInnerRestartBase } from './ActorRdfJoinInnerRestartBase';
+import type { IActionRdfJoin, IActorRdfJoinTestSideData } from "@comunica/bus-rdf-join";
+import type { TestResult } from "@comunica/core";
+import { failTest } from "@comunica/core";
+import type { IMediatorTypeJoinCoefficients } from "@comunica/mediatortype-join-coefficients";
+import type { BindingsStream, IJoinEntryWithMetadata } from "@comunica/types";
+import type { IActorRdfJoinInnerRestartArgs } from "./ActorRdfJoinInnerRestartBase";
+import { ActorRdfJoinInnerRestartBase } from "./ActorRdfJoinInnerRestartBase";
 
 /**
  * Comunica inner join actor that evaluates the current join upon input metadata invalidation events.
@@ -35,7 +35,9 @@ export class ActorRdfJoinInnerRestartInterval extends ActorRdfJoinInnerRestartBa
 
     const evaluationCallback = (): void => {
       if (!bindingsStream.done) {
-        attemptJoinPlanRestart().then().catch((error: Error) => bindingsStream.destroy(error));
+        attemptJoinPlanRestart()
+          .then()
+          .catch((error: Error) => bindingsStream.destroy(error));
         evaluationTimeout = setTimeout(() => evaluationCallback(), this.evaluationInterval);
       }
     };
@@ -43,7 +45,7 @@ export class ActorRdfJoinInnerRestartInterval extends ActorRdfJoinInnerRestartBa
     setTimeout(() => evaluationCallback(), this.evaluationInterval);
 
     // Clear the timeout when the final output ends
-    bindingsStream.on('end', () => {
+    bindingsStream.on("end", () => {
       clearTimeout(evaluationTimeout);
     });
   }

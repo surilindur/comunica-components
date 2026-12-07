@@ -35,6 +35,6 @@ After installing, this package can be added to your engine's configuration as fo
 
 ### Config Parameters
 
-* `mediatorHttp`: A mediator over the [HTTP bus](https://github.com/comunica/comunica/tree/master/packages/bus-http).
-* `average`: The average delay in milliseconds to apply. Defaults to `40`.
-* `delta`: The maximum delta from the average for the uniform distribution, applied in both directions. Defaults to `10`.
+- `mediatorHttp`: A mediator over the [HTTP bus](https://github.com/comunica/comunica/tree/master/packages/bus-http).
+- `average`: The average delay in milliseconds to apply. Defaults to `40`.
+- `delta`: The maximum delta from the average for the uniform distribution, applied in both directions. Defaults to `10`.
