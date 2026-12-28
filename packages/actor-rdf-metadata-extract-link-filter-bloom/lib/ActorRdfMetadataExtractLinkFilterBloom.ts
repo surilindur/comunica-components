@@ -174,9 +174,8 @@ export class ActorRdfMetadataExtractLinkFilterBloom extends ActorRdfMetadataExtr
             break;
           }
           if (
-            bloomFilterTargetResource &&
-            (// If the query has a pattern with all variables, there may be matches.
-            (pattern.subject.termType === "Variable" &&
+            bloomFilterTargetResource && // If the query has a pattern with all variables, there may be matches.
+            ((pattern.subject.termType === "Variable" &&
               pattern.predicate.termType === "Variable" &&
               pattern.object.termType === "Variable") ||
               (pattern.subject.termType !== "Variable" &&

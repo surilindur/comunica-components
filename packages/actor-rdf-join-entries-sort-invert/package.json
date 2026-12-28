@@ -1,0 +1,14 @@
+{
+  "name": "@comunica/actor-rdf-join-entries-sort-invert",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "main": "lib/index.js",
+  "types": "lib/index",
+  "dependencies": {
+    "@comunica/bus-rdf-join-entries-sort": "^5.0.0",
+    "@comunica/core": "^5.0.0",
+    "@comunica/utils-prototype": "^0.0.0"
+  },
+  "lsd:module": true
+}

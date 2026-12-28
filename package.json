@@ -28,7 +28,7 @@
     "@types/node": "^26.0.0",
     "componentsjs-generator": "^4.0.0",
     "jest": "*",
-    "oxfmt": "^0.81.0",
+    "oxfmt": "^0.84.0",
     "oxlint": "^1.0.0",
     "rdf-test-suite": "^2.0.0",
     "ts-jest": "^29.0.0",

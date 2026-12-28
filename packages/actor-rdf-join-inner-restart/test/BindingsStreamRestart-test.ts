@@ -398,6 +398,43 @@ describe("BindingsStreamRestart", () => {
 
       expect(results).toHaveLength(2);
     });
+
+    it("should skip a duplicate binding whose current-source count lags the previous-source count", async () => {
+      // Two distinct bindings are produced from the first source, so both counts
+      // are 1 for each hash. The swapped-in source re-yields the first binding:
+      // its current-source count (0) lags the previous-source count (1), so it
+      // must be skipped, and only the second binding is produced.
+      const binding1 = BF.bindings([[DF.variable("x"), DF.literal("1")]]);
+      const binding2 = BF.bindings([[DF.variable("x"), DF.literal("2")]]);
+
+      const source1 = new ArrayIterator<RDF.Bindings>([binding1, binding2, binding2]);
+      const source2 = new ArrayIterator<RDF.Bindings>([binding1, binding2]);
+
+      stream = new BindingsStreamRestart(
+        source1,
+        { autoStart: true, maxBufferSize: 0 },
+        [source1, source2],
+        async () => {
+          await new Promise<void>((resolve) => setImmediate(resolve));
+          return source2;
+        },
+        hashFunction,
+      );
+
+      const results: RDF.Bindings[] = [];
+      for await (const binding of stream) {
+        results.push(binding);
+        if (results.length === 1) {
+          // Swap immediately, while the second item has not been pushed yet
+          stream.swapSource();
+        }
+      }
+
+      expect(results).toHaveLength(2);
+      expect(results[0]).toBe(binding1);
+      expect(results[1]).toBe(binding2);
+      expect(stream.totalBindingsProduced).toBe(2);
+    });
   });
 
   describe("destroy", () => {
