@@ -14,6 +14,8 @@ const config: Config.InitialOptions = {
     },
   },
   testMatch: ["<rootDir>/engines/*/test/*-test.ts", "<rootDir>/packages/*/test/*-test.ts"],
+  // Query engine factory tests time out on earlier Node versions
+  testTimeout: 10_000,
 };
 
 export default config;
