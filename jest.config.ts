@@ -1,14 +1,10 @@
 import type { Config } from "@jest/types";
 
-const moduleFileExtensions: string[] = ["ts", "js"];
-
-const transform: Record<string, Config.TransformerConfig> = {
-  "\\.ts$": ["ts-jest", {}],
-};
-
 const config: Config.InitialOptions = {
+  preset: "ts-jest",
   collectCoverage: true,
   coverageProvider: "babel",
+  coveragePathIgnorePatterns: ["engine-default", "index"],
   coverageThreshold: {
     global: {
       branches: 100,
@@ -17,25 +13,8 @@ const config: Config.InitialOptions = {
       statements: 100,
     },
   },
-  projects: [
-    {
-      displayName: "engines",
-      moduleFileExtensions,
-      testEnvironment: "node",
-      testMatch: ["<rootDir>/engines/*/test/**/*-test.ts"],
-      transform,
-      coveragePathIgnorePatterns: ["<rootDir>/packages/", "engine-default", "node_modules"],
-    },
-    {
-      displayName: "packages",
-      moduleFileExtensions,
-      testEnvironment: "node",
-      testMatch: ["<rootDir>/packages/*/test/**/*-test.ts"],
-      transform,
-      coveragePathIgnorePatterns: ["<rootDir>/engines/", "node_modules", "vocabularies"],
-    },
-  ],
-  resetMocks: true,
+  testMatch: ["<rootDir>/engines/*/test/*-test.ts", "<rootDir>/packages/*/test/*-test.ts"],
+  // Query engine factory tests time out on earlier Node versions
   testTimeout: 10_000,
 };
 

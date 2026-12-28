@@ -22,6 +22,7 @@
     "ccqslt:config/extract-links/actors/predicates-solidstorage.json",
     "ccqslt:config/extract-links/actors/quad-pattern-query.json",
     "ccqslt:config/extract-links/actors/solid-type-index-noinference.json",
+    "ccqslt:config/rdf-join-entries-sort/actors-adaptive.json",
     "ccqsp:config/overrides/join-actor-removals.json",
     "ccqsp:config/overrides/http-remove-wayback.json"
   ]

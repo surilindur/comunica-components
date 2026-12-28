@@ -1,11 +1,20 @@
 {
   "@context": [
     "https://linkedsoftwaredependencies.org/bundles/npm/@comunica/runner/^5.0.0/components/context.jsonld",
+    "https://linkedsoftwaredependencies.org/bundles/npm/@comunica/actor-rdf-join-entries-sort-invert/^0.0.0/components/context.jsonld",
     "https://linkedsoftwaredependencies.org/bundles/npm/@comunica/actor-rdf-join-inner-restart/^0.0.0/components/context.jsonld"
   ],
   "@id": "urn:comunica:default:Runner",
   "@type": "Runner",
   "actors": [
+    {
+      "@id": "urn:comunica:default:rdf-join-entries-sort/actors#invert",
+      "@type": "ActorRdfJoinEntriesSortInvert",
+      "mediatorJoinEntriesSort": {
+        "@id": "urn:comunica:default:rdf-join-entries-sort/mediators#main"
+      },
+      "beforeActors": [{ "@id": "urn:comunica:default:rdf-join-entries-sort/actors#cardinality" }]
+    },
     {
       "@id": "urn:comunica:default:rdf-join/actors#restart-metadata",
       "@type": "ActorRdfJoinInnerRestartMetadata",
@@ -18,9 +27,12 @@
       },
       "mediatorJoin": { "@id": "urn:comunica:default:rdf-join/mediators#main" },
       "beforeActors": [
-        { "@id": "urn:comunica:default:rdf-join/actors#inner-multi-bind" },
+        { "@id": "urn:comunica:default:rdf-join/actors#inner-none" },
+        { "@id": "urn:comunica:default:rdf-join/actors#inner-single" },
         { "@id": "urn:comunica:default:rdf-join/actors#inner-multi-bind-source" },
+        { "@id": "urn:comunica:default:rdf-join/actors#inner-multi-bind" },
         { "@id": "urn:comunica:default:rdf-join/actors#inner-symmetric-hash" },
+        { "@id": "urn:comunica:default:rdf-join/actors#inner-multi-index-nested-loop" },
         { "@id": "urn:comunica:default:rdf-join/actors#inner-nested-loop" },
         { "@id": "urn:comunica:default:rdf-join/actors#inner-multi-smallest" },
         { "@id": "urn:comunica:default:rdf-join/actors#inner-multi-smallest-filter-bindings" }

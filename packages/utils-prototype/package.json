@@ -5,5 +5,8 @@
   "license": "MIT",
   "main": "lib/index.js",
   "types": "lib/index",
+  "dependencies": {
+    "@comunica/core": "^5.0.0"
+  },
   "lsd:module": true
 }

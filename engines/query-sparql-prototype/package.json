@@ -46,6 +46,7 @@
     "@comunica/actor-query-operation-union-ordered": "^5.0.0",
     "@comunica/actor-query-source-identify-compositefile": "^5.0.0",
     "@comunica/actor-query-source-identify-service-executor": "^5.0.0",
+    "@comunica/actor-rdf-join-entries-sort-invert": "^0.0.0",
     "@comunica/actor-rdf-join-inner-merge": "^5.0.0",
     "@comunica/actor-rdf-join-inner-multi-merge": "^5.0.0",
     "@comunica/actor-rdf-join-optional-index-nested-loop": "^5.0.0",

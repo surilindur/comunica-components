@@ -15,6 +15,7 @@
     "@comunica/core": "^5.0.0",
     "@comunica/types": "^5.0.0",
     "@comunica/utils-algebra": "^5.0.0",
+    "@comunica/utils-prototype": "^0.0.0",
     "asynciterator": "^3.0.0"
   },
   "lsd:module": true

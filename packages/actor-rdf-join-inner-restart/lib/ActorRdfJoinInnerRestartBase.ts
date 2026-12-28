@@ -20,6 +20,7 @@ import type {
   BindingsStream,
 } from "@comunica/types";
 import { BindingsStreamRestart } from "./BindingsStreamRestart";
+import { KeysPrototype } from "@comunica/utils-prototype";
 
 /**
  * Comunica inner join actor for restarting a join operation, and thus all operations under it in the algebra tree.
@@ -88,13 +89,17 @@ export abstract class ActorRdfJoinInnerRestartBase extends ActorRdfJoin {
     const hashFunction = (await this.mediatorHashBindings.mediate({ context })).hashFunction;
 
     // Take note of the current join order for comparison purposes
-    let joinOrder: IJoinEntryWithMetadata[] = await this.sortJoinEntries(action.entries, context);
+    let joinOrder: IJoinEntryWithMetadata[] = await this.sortJoinEntries(
+      action.entries,
+      context,
+      true,
+    );
 
     // How many times the current join has been restarted already
     let joinRestartCount = 0;
 
     // Acquire the initial join output for this operation
-    const initialJoinOutput = await this.executeJoin(action, context);
+    const initialJoinOutput = await this.executeJoin(action, context, true);
 
     // Wrap the output using the restart stream, so that it can be restarted when necessary
     const bindingsStreamRestart = new BindingsStreamRestart(
@@ -103,32 +108,47 @@ export abstract class ActorRdfJoinInnerRestartBase extends ActorRdfJoin {
       // The restart stream will destroy the original inputs when it gets destroyed
       action.entries.map((e) => e.output.bindingsStream),
       // Helper function to get the next output stream after restart
-      async () => (await this.executeJoin(action, context)).bindingsStream,
+      async () => (await this.executeJoin(action, context, false)).bindingsStream,
       hashFunction,
     );
 
+    // Whether a restart attempt is currently in flight, to avoid race conditions
+    // if multiple restart checks are made too fast.
+    let joinRestartPending = false;
+
     // Helper function to attempt a join restart, by checking the would-be order against the currently executing one.
-    // The joinRestartPending flag exists to avoid race conditions if multiple restart checks are made too fast.
     const attemptJoinPlanRestart = async (): Promise<void> => {
-      if (joinRestartCount < this.restartLimit && !bindingsStreamRestart.done) {
-        const updatedJoinOrder = await this.sortJoinEntries(action.entries, context);
-        if (updatedJoinOrder.some((e, i) => joinOrder[i].operation !== e.operation)) {
-          joinRestartCount++;
-          this.logWarn(context, "Swapping join order", () => ({
-            producedBindings: bindingsStreamRestart.totalBindingsProduced,
-            currentOrder: joinOrder.map(
-              (e) =>
-                `${e.operation.type}:${e.metadata.cardinality.type === "estimate" ? "~" : ""}${e.metadata.cardinality.value}`,
-            ),
-            updatedOrder: updatedJoinOrder.map(
-              (e) =>
-                `${e.operation.type}:${e.metadata.cardinality.type === "estimate" ? "~" : ""}${e.metadata.cardinality.value}`,
-            ),
-            joinRestartCount,
-            joinRestartLimit: this.restartLimit,
-          }));
-          joinOrder = updatedJoinOrder;
-          bindingsStreamRestart.swapSource();
+      if (
+        !joinRestartPending &&
+        joinRestartCount < this.restartLimit &&
+        !bindingsStreamRestart.done
+      ) {
+        joinRestartPending = true;
+        try {
+          const updatedJoinOrder = await this.sortJoinEntries(action.entries, context, false);
+          if (
+            updatedJoinOrder.length !== joinOrder.length ||
+            updatedJoinOrder.some((e, i) => joinOrder[i].operation !== e.operation)
+          ) {
+            joinRestartCount++;
+            this.logWarn(context, "Swapping join order", () => ({
+              producedBindings: bindingsStreamRestart.totalBindingsProduced,
+              currentOrder: joinOrder.map(
+                (e) =>
+                  `${e.operation.type}:${e.metadata.cardinality.type === "estimate" ? "~" : ""}${e.metadata.cardinality.value}`,
+              ),
+              updatedOrder: updatedJoinOrder.map(
+                (e) =>
+                  `${e.operation.type}:${e.metadata.cardinality.type === "estimate" ? "~" : ""}${e.metadata.cardinality.value}`,
+              ),
+              joinRestartCount,
+              joinRestartLimit: this.restartLimit,
+            }));
+            joinOrder = updatedJoinOrder;
+            bindingsStreamRestart.swapSource();
+          }
+        } finally {
+          joinRestartPending = false;
         }
       }
     };
@@ -166,13 +186,14 @@ export abstract class ActorRdfJoinInnerRestartBase extends ActorRdfJoin {
   public async sortJoinEntries(
     entries: IJoinEntry[],
     context: IActionContext,
+    invert: boolean,
   ): Promise<IJoinEntryWithMetadata[]> {
     const entriesWithMetadata: IJoinEntryWithMetadata[] = [];
     for (const entry of entries) {
       entriesWithMetadata.push({ ...entry, metadata: await entry.output.metadata() });
     }
     const sortResult = await this.mediatorJoinEntriesSort.mediate({
-      context,
+      context: invert ? context.set(KeysPrototype.joinEntriesSortInvert, true) : context,
       entries: entriesWithMetadata,
     });
     return sortResult.entries;
@@ -187,6 +208,7 @@ export abstract class ActorRdfJoinInnerRestartBase extends ActorRdfJoin {
   public async executeJoin(
     action: IActionRdfJoin,
     context: IActionContext,
+    invert: boolean,
   ): Promise<IQueryOperationResultBindings> {
     return this.mediatorJoin.mediate({
       type: action.type,
@@ -197,7 +219,7 @@ export abstract class ActorRdfJoinInnerRestartBase extends ActorRdfJoin {
           bindingsStream: entry.output.bindingsStream.clone(),
         },
       })),
-      context,
+      context: invert ? context.set(KeysPrototype.joinEntriesSortInvert, true) : context,
     });
   }
 }
